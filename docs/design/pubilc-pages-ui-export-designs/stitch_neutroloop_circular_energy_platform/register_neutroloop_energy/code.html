@@ -1,0 +1,307 @@
+<html class="light" lang="en"><head></head><body class="font-body-md text-on-background selection:bg-secondary-container selection:text-on-secondary-container overflow-x-hidden min-h-screen">```html
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | NeutroLoop Energy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #f9f9f7;
+            background-image: 
+                linear-gradient(to right, rgba(6, 46, 37, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 46, 37, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .deep-green-gradient {
+            background: linear-gradient(135deg, #001812 0%, #003025 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#71978b",
+                      "primary": "#001812",
+                      "surface": "#f9f9f7",
+                      "surface-container": "#eeeeec",
+                      "background": "#f9f9f7",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#41655a",
+                      "surface-dim": "#dadad8",
+                      "secondary": "#006d37",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#f4f4f1",
+                      "on-secondary-fixed-variant": "#005228",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#414845",
+                      "on-tertiary-fixed": "#102000",
+                      "inverse-on-surface": "#f1f1ef",
+                      "on-primary-fixed": "#002019",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#c3ebdd",
+                      "outline": "#717975",
+                      "on-background": "#1a1c1b",
+                      "outline-variant": "#c1c8c4",
+                      "on-primary-fixed-variant": "#294d43",
+                      "on-secondary-fixed": "#00210c",
+                      "tertiary-fixed": "#baf474",
+                      "secondary-fixed-dim": "#4ae183",
+                      "on-tertiary-fixed-variant": "#2f4f00",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#6bfe9c",
+                      "inverse-surface": "#2f3130",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#a8cfc1",
+                      "on-tertiary-container": "#6b9e28",
+                      "on-secondary-container": "#00743a",
+                      "inverse-primary": "#a8cfc1",
+                      "tertiary-container": "#192e00",
+                      "surface-container-highest": "#e2e3e0",
+                      "on-surface": "#1a1c1b",
+                      "surface-variant": "#e2e3e0",
+                      "surface-container-high": "#e8e8e6",
+                      "surface-bright": "#f9f9f7",
+                      "tertiary": "#0b1700",
+                      "primary-container": "#062e25",
+                      "tertiary-fixed-dim": "#9fd75b",
+                      "secondary-fixed": "#6bfe9c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "lg": "48px",
+                      "container-margin": "24px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<!-- Top Navigation Placeholder (Simplified for focused task) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-20 max-w-7xl mx-auto">
+<div class="flex items-center gap-2"><img alt="NeutroLoop Logo" class="h-8 w-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Mv1gBoWCrX-WpH_u0NpcLq7-bxwERh1Iiufbbf_1TLP1tvdmYo88uF-cQ0oP1EX3dfwtB3pWzm1uEs4GjWWPOyt4fPLd3QXVctKPnkdC8OzN4whb_LXDruMWBMlqWqO4FPn1IElCN9cuh85m0y8nT2Z14ceR8RY7Thjl2VAB5ESN6sVHWkJprYPQ6_ujeKYYfnS4wUTewi2-vBqgyKDdLq4aBQdwVk5--YjtC5TW-Xvmw5um7l8AqADrChoXtX3YVwM"/></div>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Already have an account? Log In</a>
+</header>
+<main class="pt-32 pb-xl px-container-margin max-w-5xl mx-auto">
+<div class="flex flex-col items-center mb-xl text-center">
+<h1 class="font-display-lg text-display-lg text-primary mb-sm">Join the Loop</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                Start your journey toward a circular energy future. Select your role and set up your account in minutes.
+            </p>
+</div>
+<section class="grid grid-cols-1 gap-lg" id="registration-wizard">
+<!-- Step 1: Role Selection -->
+<div class="space-y-md" id="step-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white font-bold text-xs">1</span>
+<h2 class="font-headline-md text-headline-md text-primary">Select Your Account Type</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Household Card -->
+<button class="group relative text-left p-lg rounded-[24px] glass-card shadow-sm hover:shadow-md transition-all duration-300 border-2 border-transparent" id="role-household" onclick="selectRole('household')">
+<div class="flex flex-col h-full">
+<div class="w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">home</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Household User</h3>
+<p class="text-on-surface-variant text-body-md mb-md">Personal waste management and energy conversion for residents.</p>
+<div class="mt-auto flex items-center text-primary font-bold gap-2">
+<span class="text-label-md">Choose Selection</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<div class="absolute top-4 right-4 hidden" id="check-household">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+<!-- Business Card -->
+<button class="group relative text-left p-lg rounded-[24px] glass-card shadow-sm hover:shadow-md transition-all duration-300 border-2 border-transparent" id="role-business" onclick="selectRole('business')">
+<div class="flex flex-col h-full">
+<div class="w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">corporate_fare</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Business Partner</h3>
+<p class="text-on-surface-variant text-body-md mb-md">Enterprise solutions, bulk waste logistics, and ESG reporting.</p>
+<div class="mt-auto flex items-center text-primary font-bold gap-2">
+<span class="text-label-md">Choose Selection</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<div class="absolute top-4 right-4 hidden" id="check-business">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Step 2: Form Details -->
+<div class="opacity-50 pointer-events-none transition-all duration-500" id="step-2">
+<div class="flex items-center gap-sm mb-md">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container text-on-surface-variant font-bold text-xs" id="step-2-pill">2</span>
+<h2 class="font-headline-md text-headline-md text-primary">Complete Your Profile</h2>
+</div>
+<div class="glass-card p-lg rounded-[24px] shadow-sm">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-gutter" id="registration-form">
+<!-- Personal Info -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Full Name</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Email Address</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="john@example.com" type="email"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Phone Number</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Account Type</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant font-semibold outline-none cursor-not-allowed" id="display-account-type" readonly="" type="text" value="Select role first..."/>
+</div>
+<!-- Location -->
+<div class="space-y-sm md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Street Address</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="123 Eco Way" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">City</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Greenfield" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Zip Code</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="90210" type="text"/>
+</div>
+<!-- Security -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Password</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block">Confirm Password</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+<div class="md:col-span-2 pt-md border-t border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-md">
+<p class="text-label-md text-on-surface-variant max-w-sm">
+                                By clicking 'Create Account', you agree to our <a class="text-primary font-bold underline underline-offset-4" href="#">Terms of Service</a> and <a class="text-primary font-bold underline underline-offset-4" href="#">Privacy Policy</a>.
+                            </p>
+<button class="w-full md:w-auto px-xl h-14 rounded-full deep-green-gradient text-white font-bold text-body-md shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all duration-300" type="submit">
+                                Create Account
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Visual Sidebar Element (Desktop Only) -->
+<div class="hidden xl:block fixed right-0 top-0 w-1/4 h-screen pointer-events-none overflow-hidden">
+<div class="relative w-full h-full">
+<img alt="A macro shot of vibrant green leaf veins backlit by bright morning sunlight, representing organic structure and sustainability." class="w-full h-full object-cover opacity-10" src="https://lh3.googleusercontent.com/aida/AP1WRLtO0AiU0gZNhpZd3rdeVo4pidhXjSrtFFE1er_INxNBDjGwHy7oAaBPudWlf7wYSoeehqr-YKV58brDKgJ5Mm_gtTlF0F6OdvTOQFF8712zVmlBRD4YQDhhUx1YpKQ2ylLr4igIe9BLqfynS6kpSRknMGKFPUk9AZDi0ygI-bKnfrRuANGMQPiuG8Qjs5Rftlpgb0K8inPi3zQqNR_fgAVqBAaYd_oOsSGfYQ7GLNnzZOeMnb0MmB_FewQ"/>
+<div class="absolute inset-0 bg-gradient-to-l from-transparent to-background"></div>
+</div>
+</div>
+<!-- Footer Component -->
+<footer class="w-full py-xl px-container-margin flex flex-col items-center gap-md bg-surface-container-lowest border-t border-outline-variant rounded-t-xl">
+<div class="flex items-center gap-2 mb-sm"><img alt="NeutroLoop Logo" class="h-8 w-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKhIb6yllVBYW6iq8SQFRt4YL30i5Km5MhIbMxjuERfNpoU2a1eRtBXU3uLX4shO1dAJ7QsbrKcAQFwEJB6rIHLB1TmygeP9H9Fs4xXaPPl5NNhVpN3dcfcwuhWVVCKvIYFTb4AtHuADLfHZMeAPQa1ufu_RtKPMolxaUEVe1zUV0m-uVSGTOZQietvFPLljV6jAfD66oVpbI0ilwjW4hnH7bDpBNSURasgTXKbNDJe2VKRcFxQQ717YhYSwdoy0pdC-4"/></div>
+<nav class="flex flex-wrap justify-center gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">How It Works</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Partners</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Impact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+</nav>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">
+            © 2024 NeutroLoop Energy. All rights reserved.
+        </p>
+</footer>
+<script>
+        function selectRole(role) {
+            // Reset cards
+            document.getElementById('role-household').classList.remove('border-primary', 'bg-primary/5');
+            document.getElementById('role-business').classList.remove('border-primary', 'bg-primary/5');
+            document.getElementById('check-household').classList.add('hidden');
+            document.getElementById('check-business').classList.add('hidden');
+
+            // Set active card
+            const activeCard = document.getElementById('role-' + role);
+            activeCard.classList.add('border-primary', 'bg-primary/5');
+            document.getElementById('check-' + role).classList.remove('hidden');
+
+            // Update form
+            const displayInput = document.getElementById('display-account-type');
+            displayInput.value = role === 'household' ? 'Household User' : 'Business Partner';
+            displayInput.classList.remove('text-on-surface-variant');
+            displayInput.classList.add('text-primary');
+
+            // Activate step 2
+            const step2 = document.getElementById('step-2');
+            const step2Pill = document.getElementById('step-2-pill');
+            
+            step2.classList.remove('opacity-50', 'pointer-events-none');
+            step2Pill.classList.remove('bg-surface-container', 'text-on-surface-variant');
+            step2Pill.classList.add('bg-primary', 'text-white');
+
+            // Smooth scroll to form
+            step2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Form submission animation
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Processing...';
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Welcome to the Loop!';
+                btn.classList.replace('deep-green-gradient', 'bg-primary');
+                btn.classList.remove('opacity-80');
+            }, 1500);
+        });
+    </script>
+```</body></html>

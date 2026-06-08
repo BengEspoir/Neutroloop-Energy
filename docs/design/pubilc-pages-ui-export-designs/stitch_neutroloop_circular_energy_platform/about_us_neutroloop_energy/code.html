@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#71978b",
+                        "primary": "#001812",
+                        "surface": "#f9f9f7",
+                        "surface-container": "#eeeeec",
+                        "background": "#f9f9f7",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#41655a",
+                        "surface-dim": "#dadad8",
+                        "secondary": "#1d3e15",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f4f4f1",
+                        "on-secondary-fixed-variant": "#005228",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#414845",
+                        "on-tertiary-fixed": "#102000",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-primary-fixed": "#002019",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#c3ebdd",
+                        "outline": "#717975",
+                        "on-background": "#1a1c1b",
+                        "outline-variant": "#c1c8c4",
+                        "on-primary-fixed-variant": "#294d43",
+                        "on-secondary-fixed": "#00210c",
+                        "tertiary-fixed": "#baf474",
+                        "secondary-fixed-dim": "#4ae183",
+                        "on-tertiary-fixed-variant": "#2f4f00",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#6bfe9c",
+                        "inverse-surface": "#2f3130",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#a8cfc1",
+                        "on-tertiary-container": "#6b9e28",
+                        "on-secondary-container": "#00743a",
+                        "inverse-primary": "#a8cfc1",
+                        "tertiary-container": "#192e00",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-surface": "#1a1c1b",
+                        "surface-variant": "#e2e3e0",
+                        "surface-container-high": "#e8e8e6",
+                        "surface-bright": "#f9f9f7",
+                        "tertiary": "#0b1700",
+                        "primary-container": "#062e25",
+                        "tertiary-fixed-dim": "#9fd75b",
+                        "secondary-fixed": "#6bfe9c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "lg": "48px",
+                        "container-margin": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+        }
+        .grid-pattern {
+            background-image: linear-gradient(rgba(6, 46, 37, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(6, 46, 37, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #2a5a20 0%, #1d3e15 100%);
+        }
+        .gradient-btn:hover {
+            background: linear-gradient(135deg, #326c26 0%, #254f1b 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface grid-pattern">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-20 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5">
+<div class="max-w-7xl mx-auto w-full flex justify-between items-center">
+<a class="font-headline-md text-headline-md font-bold text-primary" href="#"><img alt="NeutroLoop Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGiSnt2JJWhaBfCzgLUvBajo0DKIs5reGuN6eLuZaZVmMn6EEBsM-GIq9MSkT6aCqUhgGJNq80ZBCO6ItJi3muW1MMMgI-4wSv3z1mzeUZ6y7hRIbzZw5noZ4EmDjRwDEqgrauJme2wN8ozdyw9zhgSqP0T4df4cf_6At3U7usHcPTrOog7St27Yqo4BQp8aaxGs6QasYbJ4B2E5t4VA8eNF5B-_M4IhVH5CRYb8gVf_MvLS5N_VxwR4gAXXYOGStoGVc"/></a>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">How It Works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Partners</a>
+<a class="text-secondary font-bold border-b-2 border-secondary font-body-md text-body-md" href="#">Impact</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hidden lg:block text-on-surface-variant hover:text-primary px-sm py-xs transition-colors">Login</button>
+<button class="gradient-btn text-white px-md py-sm rounded-full font-label-md text-label-md shadow-lg shadow-secondary/20 scale-95 active:scale-90 transition-all duration-200">Request Waste Pickup</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[614px] flex items-center px-container-margin py-xl overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-md">
+<span class="inline-block px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md">ESTABLISHED 2024</span>
+<h1 class="font-display-lg text-display-lg text-primary">Closing the loop on <span class="text-secondary">global energy</span> waste.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">NeutroLoop Energy is pioneering the transition to a truly circular economy by transforming industrial and urban waste into high-density clean energy solutions.</p>
+</div>
+<div class="relative">
+<div class="glass-card aspect-video overflow-hidden transition-all duration-700 opacity-100 translate-y-0">
+<img alt="Renewable Energy Facility" class="w-full h-full object-cover" data-alt="A high-fidelity cinematic photograph of a futuristic green energy facility integrated into a lush forest landscape. Soft morning sunlight filters through the trees, reflecting off the clean white glass and metallic surfaces of the circular architecture. The atmosphere is serene and high-tech, showcasing a seamless blend of sustainable engineering and natural environmental beauty with a soft, bright color palette." src="https://lh3.googleusercontent.com/aida/AP1WRLttS6HGyMmnZX56ABmFQ9vPLNTkSZ_XcFb3O2lovXxKC9Wad2zNWppx0s8K8dWQMrqlvXdPYptGvi1ySuh77-hqif5EW5ury7djPBdL_wRH_r3TK3kKQJX5sjpatKi7fIZTdc3_ddFkSiCJ2M6T2M1LnOLckcOO98tllgd0xEsFMKskGn7fwZbS_H-F_MWPfvjHUII6hU-LTjbsToHQUeJFFVu-BFqC7L650bZLo5uSPv6Gc9X28Rd0QkwL"/>
+</div>
+<div class="absolute -bottom-md -left-md glass-card p-md shadow-xl max-w-xs hidden md:block transition-all duration-700 opacity-100 translate-y-0">
+<div class="flex items-center gap-sm text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-label-md text-label-md">Circular Mission</span>
+</div>
+<p class="mt-xs text-on-surface-variant font-body-md">Reducing global waste impact by 40% through innovative loop technology.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Mission: Asymmetric Layout -->
+<section class="py-xl px-container-margin bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col lg:flex-row gap-xl">
+<div class="lg:w-1/3">
+<h2 class="font-headline-lg text-headline-lg text-primary sticky top-28">Our Mission &amp; Vision</h2>
+</div>
+<div class="lg:w-2/3 space-y-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="glass-card p-lg space-y-md transition-all duration-700 opacity-100 translate-y-0">
+<span class="material-symbols-outlined text-secondary text-4xl">rebase_edit</span>
+<h3 class="font-headline-md text-headline-md text-primary">Zero Waste Ambition</h3>
+<p class="text-on-surface-variant">We believe that "waste" is simply a failure of design. Our goal is to eliminate the concept of waste by creating systems that feed back into themselves indefinitely.</p>
+</div>
+<div class="glass-card p-lg space-y-md transition-all duration-700 opacity-100 translate-y-0">
+<span class="material-symbols-outlined text-secondary text-4xl">all_inclusive</span>
+<h3 class="font-headline-md text-headline-md text-primary">Infinite Energy</h3>
+<p class="text-on-surface-variant">By harnessing the thermal and kinetic potential of existing urban outflows, we provide a consistent, carbon-neutral power source that grows with our cities.</p>
+</div>
+</div>
+<div class="glass-card overflow-hidden h-[400px] transition-all duration-700 opacity-100 translate-y-0">
+<img alt="Our Tech" class="w-full h-full object-cover" data-alt="Close-up macro shot of advanced circuitry glowing with soft emerald light, representing the clean technology used in energy recycling. The aesthetic is ultra-modern and clinical, with bright white highlights and deep forest green shadows. The lighting is diffused and professional, emphasizing the precision and structural integrity of sustainable hardware design." src="https://lh3.googleusercontent.com/aida/AP1WRLtj59_L-Je-h73Y4alzpYLovfyeSs6LFGqlRC5Z4MpAX-qsNJoH9R-n7JfdIHl5hMzmfagMsbLiAqyX00ReJepZfgpkPWZVbbbXFiyDPRkYa5Ul1IyejsgjWfrKZ9BkitVmnO9B2oz_qHBeU18Lr6GVUI3CfOo4F6fKuYZeK9mkzsGgDGyZrWs53KtqOupdlSYKwAoUlY6M1pfxTO5T6Ola8kOzegpxXoCOUvUSrlzUZMTwLfrFqHJyPyUL"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Technology: Bento Grid -->
+<section class="py-xl px-container-margin">
+<div class="max-w-7xl mx-auto space-y-lg">
+<div class="text-center max-w-2xl mx-auto space-y-sm">
+<h2 class="font-headline-lg text-headline-lg text-primary">Our Technology Stack</h2>
+<p class="text-on-surface-variant">Sophisticated engineering meets ecological necessity. Discover the core technologies driving the NeutroLoop ecosystem.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 grid-rows-2 gap-md h-auto lg:h-[800px]">
+<!-- Large Feature -->
+<div class="md:col-span-7 md:row-span-2 glass-card overflow-hidden relative group transition-all duration-700 opacity-100 translate-y-0">
+<img alt="Technology Core" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A wide-angle landscape shot of a modular sustainable energy plant at sunset. The structures are composed of white curved panels and large glass windows, reflecting a warm golden sky. The design is sleek and futuristic, surrounded by a carefully landscaped eco-park. The visual style is premium corporate photography with a focus on harmony between tech and nature." src="https://lh3.googleusercontent.com/aida/AP1WRLsfqEL3iPclgl_31-85JdvTJIeMnRHOswND9TyIMYRQdQsB-jgJQw0Ln83Ucy-LYDaeVI3bvK8-ikCITBNOs6W1v_RtsV77R6iMlYwQuleHlS1NF5lOiiGlUmKt1-NNPcFfvGoGDags-69PcHB6CCsA3wy3YTRH3fu4Gk02n3PURkqKSY4Li3Q2gEqghgyJ53KmZyPg3P8qK9enjTPwVFOYOTjJQJcblQ59w649OlyWvc7fh5fVSr41coGb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-lg">
+<h3 class="font-headline-lg text-white mb-sm">Neutro-Thermal Reactors</h3>
+<p class="text-white/80 max-w-md">Our flagship technology that captures and converts low-grade industrial heat into pressurized clean energy with 94% efficiency.</p>
+</div>
+</div>
+<!-- Top Small Feature -->
+<div class="md:col-span-5 md:row-span-1 glass-card p-lg flex flex-col justify-between bg-primary-container text-white transition-all duration-700 opacity-100 translate-y-0">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl">precision_manufacturing</span>
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">Loop AI Management</h3>
+<p class="text-on-primary-container">Real-time predictive algorithms that optimize energy distribution across urban grids based on fluctuating waste cycles.</p>
+</div>
+</div>
+<!-- Bottom Small Feature -->
+<div class="md:col-span-5 md:row-span-1 glass-card p-lg flex flex-col justify-between transition-all duration-700 opacity-100 translate-y-0">
+<span class="material-symbols-outlined text-secondary text-4xl">biotech</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Bio-Enzymatic Filters</h3>
+<p class="text-on-surface-variant">Advanced organic filtration systems that purify carbon output to breathable standards while extracting valuable rare earth minerals.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Team: Premium Profiles -->
+<section class="py-xl px-container-margin bg-surface-container-highest">
+<div class="max-w-7xl mx-auto space-y-xl">
+<div class="flex flex-col md:flex-row justify-between items-end gap-md">
+<div class="max-w-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Minds Behind NeutroLoop</h2>
+<p class="mt-md text-on-surface-variant">A multidisciplinary collective of physicists, environmental engineers, and visionary entrepreneurs dedicated to a carbon-neutral future.</p>
+</div>
+<button class="flex items-center gap-sm text-secondary font-bold hover:underline">
+                        Join the team <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Team Member 1 -->
+<div class="space-y-md group">
+<div class="aspect-[4/5] glass-card overflow-hidden transition-all duration-700 opacity-100 translate-y-0">
+<img alt="Dr. Marcus Thorne" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional portrait of a male executive in his early 40s with a confident expression. He is wearing a modern, minimal charcoal suit against a soft-focus background of a clean, bright architectural space. The lighting is flattering and high-end, characteristic of a Forbes cover style. The overall tone is professional, innovative, and authoritative." src="https://lh3.googleusercontent.com/aida/AP1WRLtKmGMGe9o_Z8alZTekOF3toA1sVvh6RPjHrxxek5ngnfE-TgPuSVSH0fBVum9bUaIlNkjXqxk0qJVyutnz2ILL5TaeRkJFAb-F13tC1TMK6J7GgcyZ6tnWiYimFdlIY1OPjtzP5Nhkr8CLnwbnGbAHxHlY3nfM5oWjDJfJAe67iNXYAPpNIlRns3ddfJWKzVuXBLZ-UQXIgtdr0O-mnDNoKt3v9aRCKNwpNLmt8Vxj0xFh77ww6XWsRaP5"/>
+</div>
+<div>
+<p class="text-secondary font-label-md text-label-md">CEO &amp; FOUNDER</p>
+<h4 class="font-headline-md text-headline-md text-primary">Dr. Marcus Thorne</h4>
+<p class="text-on-surface-variant">Former MIT Energy Lab lead with 15+ years in thermal kinetic research.</p>
+</div>
+</div>
+<!-- Team Member 2 -->
+<div class="space-y-md group">
+<div class="aspect-[4/5] glass-card overflow-hidden transition-all duration-700 opacity-100 translate-y-0">
+<img alt="Elena Vance" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional portrait of a female engineer in her late 30s. She has a knowledgeable and warm smile, wearing a professional smart-casual attire. The background is a bright, airy office with blurred plants, conveying a sustainable and modern work environment. High-key lighting highlights her features, creating an approachable and expert persona." src="https://lh3.googleusercontent.com/aida/AP1WRLuELTOXdquWw6fG2sXr0K7j1JxC6xjV8SLOPxDrgmQUDuxR-501BP93G9f6GLHSnsDI3U74rPllftUWZy61YJDfcvyZevwFvOcwobP3ba3OcfBKcNzH93WpW5KLmAfB7ysBMrC3AYZmGkQqoByVLKOFGG5QTrpKeCq171YEjqJH9uyM5pO_C8-pzcoBFwnmthn8Mh_ld4MHSvvxg7FuE_oOrsF-fW85S2cBWYdhwOHDdcKnuv04r5zOmbeV"/>
+</div>
+<div>
+<p class="text-secondary font-label-md text-label-md">CHIEF TECHNOLOGY OFFICER</p>
+<h4 class="font-headline-md text-headline-md text-primary">Elena Vance</h4>
+<p class="text-on-surface-variant">Expert in grid-scale AI systems and decentralized energy architectures.</p>
+</div>
+</div>
+<!-- Team Member 3 -->
+<div class="space-y-md group">
+<div class="aspect-[4/5] glass-card overflow-hidden transition-all duration-700 opacity-100 translate-y-0">
+<img alt="Julian Sterling" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional portrait of a senior man in his 50s, representing wisdom and leadership. He is in a bright, modern corporate environment with clean lines and glass partitions. He wears a premium light-colored knit sweater, looking directly at the camera with a visionary gaze. The style is soft, bright, and expensive, reflecting a high-trust brand identity." src="https://lh3.googleusercontent.com/aida/AP1WRLuSQ9BJKKEdvA_ONv0C1hBDPRnXtLEw-LuiMDIK02OSnwdyKY7MstAfKh5wTWsWSMCLNqpkHYawjbSQSGz93y2RYw0l36FsDxXa_gn-TyKlso-ZSPlSn_T9AHbGpPDAfeQK_5N4PavKFcRHd75W9Ec7WTD5XyzpXIxcpBVMO-3LRJGzlSTn8lZWsLaG1aC7d3MPN_bvNGCzBn9PTcumbEGIcTWyMwi4KqW8BaRiw0jb34D8pvSG9nIrmiAJ"/>
+</div>
+<div>
+<p class="text-secondary font-label-md text-label-md">CHIEF SUSTAINABILITY OFFICER</p>
+<h4 class="font-headline-md text-headline-md text-primary">Julian Sterling</h4>
+<p class="text-on-surface-variant">Renowned environmental strategist focusing on circular economic policy.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl px-container-margin">
+<div class="max-w-7xl mx-auto glass-card p-xl bg-primary relative overflow-hidden text-center transition-all duration-700 opacity-100 translate-y-0">
+<div class="absolute top-0 right-0 w-96 h-96 bg-secondary/20 blur-[100px] rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-primary-fixed/10 blur-[100px] rounded-full"></div>
+<div class="relative z-10 space-y-md">
+<h2 class="font-display-lg text-display-lg text-white">Ready to join the loop?</h2>
+<p class="text-primary-fixed max-w-xl mx-auto font-body-lg">Partner with NeutroLoop to transform your industrial waste into a high-yield clean energy asset.</p>
+<div class="pt-md flex flex-col sm:flex-row justify-center gap-md">
+<button class="gradient-btn text-white px-xl py-md rounded-full font-label-md text-label-md shadow-xl transition-all duration-200 active:scale-95">Contact Sales</button>
+<button class="px-xl py-md rounded-full font-label-md text-label-md border border-primary-fixed/30 text-white hover:bg-white/5 transition-colors">View Impact Report</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-container-margin flex flex-col items-center gap-md bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-xl">
+<div class="space-y-sm">
+<a class="font-headline-md text-headline-md font-bold text-primary" href="#"><img alt="NeutroLoop Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkc_07gZIMZz3S8U-1Gors2op2N5Jub0N2tyy0YMtLAFDdUpOsoe0nk8nxuguUt-yzb60dMsnOUqtkDsZYTnzlXLcA5ESHm5boczyMTzl9GZ-VMOh_OSM_bH-ZsLmSgh5qnbIq_68faXXfaccJiD8zZKFS8oBvpcyfNLaPo7ZY14lVwfTr5yffiOSq4gvHaarHXRe7wLIQkH2tWg8Mwo2DCovdKBnTbVKxkjuzDeWNAWdgK8NBluTlUqtnml2s3SpHW8g"/></a>
+<p class="text-on-surface-variant max-w-xs font-body-md">Engineered for a cleaner tomorrow. Driving the world's transition to circular energy.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-lg">
+<div class="flex flex-col gap-sm">
+<p class="font-label-md text-label-md text-primary">Platform</p>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">How It Works</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Services</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-label-md text-label-md text-primary">Company</p>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Partners</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Impact</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-label-md text-label-md text-primary">Legal</p>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="w-full h-px bg-outline-variant/30 mt-lg"></div>
+<div class="w-full flex justify-between items-center text-on-surface-variant font-label-md opacity-80 mt-md">
+<span class="">© 2024 NeutroLoop Energy. All rights reserved.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">language</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple parallax or intersection effects
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeutroLoop Energy | Circular Waste-to-Gas Innovation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        body {
+            background-color: #f9f9f7;
+            background-image: 
+                linear-gradient(rgba(6, 46, 37, 0.02) 1px, transparent 1px),
+                linear-gradient(90px, rgba(6, 46, 37, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(6, 46, 37, 0.05);
+        }
+        /* Updated brand gradient to match logo's deep green from https://lh3.googleusercontent.com/aida-public/AB6AXuCETMQUmP39ifcJXd8ZxmXNWzFi5XwuHxdKr5cbIU3-qYZuimfph_nm-bwzIvUWjlgTIgVmzSMIGcYQPJgijrVIMzGCHnCEoQp-fnfxTOESkmZCVYpMo49dK2ZTvNWYRG1R-zDh_-g6OYb_6cKtPVLiJQEtZDW0qJRL1ThtWUrtVYTW7eiGhVdk4LuuNn8-7KwlQ4kEyB9JPdFuarUOIxG6yNeoZn74KD5-X7fkrKsxGs3dX_tkyhqnUpsWl5acHzedsas */
+        .brand-gradient {
+            background: linear-gradient(135deg, #1d4013 0%, #001812 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#71978b",
+                        "primary": "#001812",
+                        "surface": "#f9f9f7",
+                        "surface-container": "#eeeeec",
+                        "background": "#f9f9f7",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#41655a",
+                        "surface-dim": "#dadad8",
+                        "secondary": "#006d37",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f4f4f1",
+                        "on-secondary-fixed-variant": "#005228",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#414845",
+                        "on-tertiary-fixed": "#102000",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-primary-fixed": "#002019",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#c3ebdd",
+                        "outline": "#717975",
+                        "on-background": "#1a1c1b",
+                        "outline-variant": "#c1c8c4",
+                        "on-primary-fixed-variant": "#294d43",
+                        "on-secondary-fixed": "#00210c",
+                        "tertiary-fixed": "#baf474",
+                        "secondary-fixed-dim": "#4ae183",
+                        "on-tertiary-fixed-variant": "#2f4f00",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#6bfe9c",
+                        "inverse-surface": "#2f3130",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#a8cfc1",
+                        "on-tertiary-container": "#6b9e28",
+                        "on-secondary-container": "#00743a",
+                        "inverse-primary": "#a8cfc1",
+                        "tertiary-container": "#192e00",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-surface": "#1a1c1b",
+                        "surface-variant": "#e2e3e0",
+                        "surface-container-high": "#e8e8e6",
+                        "surface-bright": "#f9f9f7",
+                        "tertiary": "#0b1700",
+                        "primary-container": "#062e25",
+                        "tertiary-fixed-dim": "#9fd75b",
+                        "secondary-fixed": "#6bfe9c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "lg": "48px",
+                        "container-margin": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-secondary-container/30">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-20 max-w-7xl mx-auto bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5">
+<div class="h-12 w-auto flex items-center">
+<img alt="NeutroLoop Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoW2cVH7XMdajPrkHTstnNr2Iv-JJquaNI8PMN1jFtHLXXDXAPUN0iuw_Wst7ZwsUCIKbV0HFy1Q6KHr1CK9B901tm3OnDPJDhO75BslHStLRR67PNZdZ_uQWtRjXle7uc9RIbfSU-qfZXsXpetgmuCqiijX_sK1ldz2GNPlgoU7fcoQYSwDXJcLdQPGtk_2e_2FlhyYrYHSh5GgQSBC4yv92awLRx5empWeJQ9sGiNOqwH8M8DhV2SdnsKPPCb1shs0k"/>
+</div>
+<div class="hidden md:flex gap-md items-center">
+<a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">How It Works</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Partners</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Impact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex gap-sm items-center">
+<button class="px-md py-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-all rounded-lg">Login</button>
+<button class="px-md py-sm font-label-md text-label-md brand-gradient text-white font-bold rounded-lg scale-95 active:scale-90 transition-transform duration-200 hover:brightness-110 shadow-sm">Request Waste Pickup</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex items-center px-container-margin py-xl overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-md">
+<span class="inline-block px-sm py-xs bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-full">ENERGY REVOLUTION</span>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">From Local Waste to <br/><span class="text-secondary">Refined Gas</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        NeutroLoop Energy helps households, businesses, and communities transform waste into clean, usable energy through smart collection, refining, and delivery.
+                    </p>
+<div class="flex flex-wrap gap-md pt-sm">
+<button class="px-xl py-md brand-gradient text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-105 hover:brightness-110 transition-all">Request Waste Pickup</button>
+<button class="px-xl py-md border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary/5 transition-colors">Order Refined Gas</button>
+</div>
+</div>
+<div class="relative">
+<div class="glass-card rounded-[48px] p-base aspect-square flex items-center justify-center overflow-hidden">
+<img alt="Modern Bio-Refinery" class="w-full h-full object-cover rounded-[40px]" data-alt="A macro close-up of a high-tech bio-refinery facility with gleaming steel pipes and glowing green fiber optic lights running through them. The lighting is crisp and cool, featuring a premium glassmorphism aesthetic with soft bokeh in the background. The scene suggests clean, sophisticated technology operating within a sustainable energy context, using a palette of deep greens and bright lime accents." src="https://lh3.googleusercontent.com/aida/AP1WRLukPOwHLVBLS2W9wGreciByRk0XQEK5xZ38e4AcDLECdoTNLLzlYrQMfPL6CRb0NP0Rv6CVbUsjs-rj2-uzbScdcglM_xO5wn8t1O0g0M6uHHfGEAS2bk-FFktl6CTRWljoMfM1QLuuduV--vaHNmT3tm5Xxl3vqlAraBpWzilBJXscCQPsINDfJlS6c70QHjirvmNXaYwKfojklznRsVBC7x61nDTXWrLUTswat7-rOnMaTfGO1d799xUM"/>
+</div>
+<!-- Floating Stat -->
+<div class="absolute -bottom-8 -left-8 glass-card p-md rounded-2xl flex items-center gap-sm animate-bounce duration-[3000ms]">
+<div class="w-12 h-12 rounded-full brand-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white">eco</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-primary">94%</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Efficiency Rate</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Gradient -->
+<div class="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-secondary-container/20 blur-[120px] rounded-full -z-10"></div>
+</section>
+<!-- Circular Loop Steps -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-container-margin">
+<div class="text-center mb-xl">
+<h2 class="font-display-lg text-display-lg text-primary mb-sm">How The Circular Loop Works</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Five simple steps to a zero-waste energy future.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-md relative">
+<!-- Connector Line (Desktop) -->
+<div class="hidden md:block absolute top-12 left-0 w-full h-0.5 border-t-2 border-dashed border-outline-variant -z-10"></div>
+<!-- Step 1 -->
+<div class="space-y-sm text-center">
+<div class="w-20 h-20 rounded-2xl brand-gradient mx-auto flex items-center justify-center shadow-md relative">
+<span class="material-symbols-outlined text-white text-3xl">delete_sweep</span>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-sm">1</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Collect</h3>
+<p class="font-body-md text-body-md text-on-surface-variant px-sm">Smart scheduling for waste pickup from your doorstep.</p>
+</div>
+<!-- Step 2 -->
+<div class="space-y-sm text-center">
+<div class="w-20 h-20 rounded-2xl glass-card mx-auto flex items-center justify-center shadow-md relative">
+<span class="material-symbols-outlined text-secondary text-3xl">biotech</span>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">2</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Refine</h3>
+<p class="font-body-md text-body-md text-on-surface-variant px-sm">Advanced bio-digestion turns organics into raw biogas.</p>
+</div>
+<!-- Step 3 -->
+<div class="space-y-sm text-center">
+<div class="w-20 h-20 rounded-2xl glass-card mx-auto flex items-center justify-center shadow-md relative">
+<span class="material-symbols-outlined text-secondary text-3xl">precision_manufacturing</span>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">3</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Purify</h3>
+<p class="font-body-md text-body-md text-on-surface-variant px-sm">Scrubbing process ensures 99% pure biomethane energy.</p>
+</div>
+<!-- Step 4 -->
+<div class="space-y-sm text-center">
+<div class="w-20 h-20 rounded-2xl glass-card mx-auto flex items-center justify-center shadow-md relative">
+<span class="material-symbols-outlined text-secondary text-3xl">local_shipping</span>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">4</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Deliver</h3>
+<p class="font-body-md text-body-md text-on-surface-variant px-sm">Refined gas cylinders delivered back to the community.</p>
+</div>
+<!-- Step 5 -->
+<div class="space-y-sm text-center">
+<div class="w-20 h-20 rounded-2xl glass-card mx-auto flex items-center justify-center shadow-md relative">
+<span class="material-symbols-outlined text-secondary text-3xl">mode_fan</span>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">5</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Power</h3>
+<p class="font-body-md text-body-md text-on-surface-variant px-sm">Clean fuel for cooking, heating, and sustainable living.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Bento Grid -->
+<section class="py-xl">
+<div class="max-w-7xl mx-auto px-container-margin">
+<div class="flex flex-col md:flex-row justify-between items-end mb-xl gap-md">
+<div class="max-w-xl">
+<h2 class="font-display-lg text-display-lg text-primary mb-sm">Integrated Energy Services</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Tailored solutions for every scale of the sustainability journey.</p>
+</div>
+<button class="px-lg py-md border border-outline text-primary rounded-lg hover:bg-surface-container transition-colors">View All Services</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md h-auto md:h-[600px]">
+<div class="md:col-span-8 glass-card rounded-3xl p-lg relative overflow-hidden group">
+<div class="relative z-10 max-w-md">
+<span class="material-symbols-outlined text-secondary text-4xl mb-md">home</span>
+<h3 class="font-display-lg text-display-lg text-primary mb-sm">Residential Loop</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Doorstep waste collection and cylinder exchange for modern households aiming for zero-carbon footprints.</p>
+</div>
+<img alt="Residential Gas Service" class="absolute top-0 right-0 w-1/2 h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity pointer-events-none" data-alt="A clean, modern kitchen with energy-efficient appliances and a sleek gas range. The lighting is warm and domestic, emphasizing a comfortable and eco-friendly home lifestyle. In the background, a small indoor garden grows, symbolizing the connection between organic living and clean energy. The overall style is high-end architectural photography with a focus on sustainable design." src="https://lh3.googleusercontent.com/aida/AP1WRLuO1k94x8AZ1-mE2zMepONXDHt9rcXamIKx0ThdyFaXDusswOmX7grMmFvJkwJFzBsyPwlFjCV6wBQJlnpTbv_PbJx2g7iBOWqBf3YDHUmP94zHE--JzJuJpVthC6I-_ACdNK56jdLZS0rgDmIn0lIzQiw40YVwxQJSvgmDBX3AjYjRY68e7E_advOwvcXBTvCJwjkBkTd1oemevNduEauLTRFO7c3iUKZEbqW3OCWPCVJXa8_9b9N1_kA"/>
+</div>
+<div class="md:col-span-4 bg-primary rounded-3xl p-lg text-white flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary-fixed text-4xl mb-md">apartment</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Commercial Partners</h3>
+<p class="font-body-md text-body-md text-on-primary-fixed-variant">Bulk refining and waste management solutions for restaurants, hotels, and campuses.</p>
+</div>
+<a class="inline-flex items-center gap-sm text-secondary-fixed font-bold animate-pulse" href="#">Learn More <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="md:col-span-4 glass-card rounded-3xl p-lg">
+<span class="material-symbols-outlined text-secondary text-4xl mb-md">factory</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">Industrial Feed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Large-scale waste-to-energy conversion systems for industrial manufacturing hubs.</p>
+</div>
+<div class="md:col-span-8 brand-gradient rounded-3xl p-lg flex flex-col md:flex-row items-center gap-lg">
+<div class="max-w-md">
+<h3 class="font-headline-md text-headline-md text-white mb-sm">Community Microgrids</h3>
+<p class="font-body-md text-body-md text-white/80">Decentralized energy networks that power entire neighborhoods using locally generated waste.</p>
+</div>
+<div class="flex-1 w-full h-40 bg-white/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-6xl">grid_view</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why NeutroLoop Matters -->
+<section class="py-xl px-container-margin">
+<div class="max-w-7xl mx-auto glass-card rounded-[40px] p-xl flex flex-col md:flex-row gap-xl items-center">
+<div class="w-full md:w-1/2 space-y-md">
+<h2 class="font-display-lg text-display-lg text-primary">Why NeutroLoop Matters</h2>
+<div class="space-y-lg">
+<div class="flex gap-md">
+<div class="w-12 h-12 flex-shrink-0 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">shield_moon</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-xs">Energy Independence</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Reduce reliance on global fossil fuel markets by leveraging local resources for heating and cooking.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="w-12 h-12 flex-shrink-0 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">compost</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-xs">Circular Stewardship</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Minimize landfill overflow and greenhouse gas emissions through managed bio-conversion.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="w-12 h-12 flex-shrink-0 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-xs">Economic Resilience</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Create local jobs and provide affordable energy to underserved communities through our network.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 rounded-3xl overflow-hidden relative group">
+<img alt="Sustainability Impact" class="w-full h-[500px] object-cover" data-alt="A lush, green field with modern, white energy storage tanks in the distance. The sun is setting, casting a golden glow over the landscape. Wind turbines are visible on the horizon. The image represents the harmony between technology and nature, maintaining a premium, clean, and optimistic vibe that fits the sustainability-tech brand of NeutroLoop." src="https://lh3.googleusercontent.com/aida/AP1WRLsfCgfp4n0ckstXs2SnT9u5q7J3zb6AMw0zVYUtPmLD4FVIM6gDptDWboT_M0AmHyCGvEKLVBQ03KZYwTesrhNjUFqRqsor6HhYnXM_QCj2adgOzEkaXWLTvcRiA_OD2zZKjR9z_vZWofjZ4BXsmgATccS9vz592P8qpTZR0kM7i83_IVdQ8C9KFue-fmLw3qRj2ie1JfCPMFuvo2ZR-rQ3HmKzZD4H5xclulvIoNOyA5FtTeA7SUDI6HI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+<div class="absolute bottom-md left-md right-md text-white">
+<p class="font-body-lg text-body-lg italic">"NeutroLoop is more than just energy; it's a fundamental shift in how we value our environment's resources."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-xl bg-primary text-white overflow-hidden relative">
+<div class="max-w-7xl mx-auto px-container-margin relative z-10">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-xl">
+<div class="text-center space-y-sm">
+<div class="text-[64px] font-bold text-secondary-fixed leading-none animate-pulse">12M+</div>
+<p class="font-label-md text-label-md uppercase tracking-widest text-on-primary-fixed-variant">Tons Waste Processed</p>
+</div>
+<div class="text-center space-y-sm">
+<div class="text-[64px] font-bold text-secondary-fixed leading-none animate-pulse">850k</div>
+<p class="font-label-md text-label-md uppercase tracking-widest text-on-primary-fixed-variant">Homes Powered</p>
+</div>
+<div class="text-center space-y-sm">
+<div class="text-[64px] font-bold text-secondary-fixed leading-none animate-pulse">42%</div>
+<p class="font-label-md text-label-md uppercase tracking-widest text-on-primary-fixed-variant">CO2 Reduction</p>
+</div>
+<div class="text-center space-y-sm">
+<div class="text-[64px] font-bold text-secondary-fixed leading-none animate-pulse">14</div>
+<p class="font-label-md text-label-md uppercase tracking-widest text-on-primary-fixed-variant">Active Countries</p>
+</div>
+</div>
+</div>
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 w-full h-full opacity-10">
+<div class="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] border-[40px] border-secondary-fixed rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[300px] h-[300px] border-[20px] border-secondary-fixed rounded-full"></div>
+</div>
+</section>
+<!-- Partner Section -->
+<section class="py-xl">
+<div class="max-w-7xl mx-auto px-container-margin">
+<div class="glass-card rounded-[40px] p-xl bg-surface-container-low flex flex-col md:flex-row items-center gap-xl">
+<div class="flex-1">
+<h2 class="font-display-lg text-display-lg text-primary mb-md">Partner with NeutroLoop</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">Are you a municipality or a large enterprise looking to optimize your waste ecosystem? Join our network and become a leader in the circular economy.</p>
+<div class="flex gap-md">
+<button class="px-xl py-md brand-gradient text-white font-bold rounded-xl hover:brightness-110 transition-all">Become a Partner</button>
+<button class="px-xl py-md border border-outline text-primary rounded-xl hover:bg-white/50 transition-colors">Case Studies</button>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-md">
+<div class="p-md bg-white rounded-2xl shadow-sm flex items-center justify-center grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="font-bold text-outline">ECO-CORP</span>
+</div>
+<div class="p-md bg-white rounded-2xl shadow-sm flex items-center justify-center grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="font-bold text-outline">CITY-SYNC</span>
+</div>
+<div class="p-md bg-white rounded-2xl shadow-sm flex items-center justify-center grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="font-bold text-outline">PURE-FLOW</span>
+</div>
+<div class="p-md bg-white rounded-2xl shadow-sm flex items-center justify-center grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="font-bold text-outline">GREEN-GRID</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-xl px-container-margin">
+<div class="max-w-5xl mx-auto text-center space-y-lg py-xl px-md rounded-[60px] bg-secondary-container/10 border border-secondary/10">
+<h2 class="font-display-lg text-display-lg text-primary">Start the Circular Loop</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Take the first step towards a sustainable energy future today. Join thousands of households already converting waste into warmth.</p>
+<div class="flex flex-col md:flex-row justify-center gap-md">
+<button class="px-xl py-lg brand-gradient text-white font-bold rounded-2xl text-lg shadow-xl shadow-primary/20 hover:scale-105 hover:brightness-110 transition-all">Request Pickup Now</button>
+<button class="px-xl py-lg bg-primary text-white font-bold rounded-2xl text-lg hover:bg-primary-container transition-colors">Speak to an Expert</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-container-margin flex flex-col items-center gap-md bg-surface-container-lowest border-t border-outline-variant rounded-t-xl">
+<div class="w-full max-w-7xl flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+<div class="h-12 w-auto flex items-center">
+<img alt="NeutroLoop Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhd5NhMTUyZjvaIaTQlMaI4FWQjXY0-tVGzQup5BWqc7b8Z1jA_NLNVbBQFMiEr3m3ohxweK0U0v717ctALmbU5zj0wL4mIqsCzbQ5_ui-ChVh14cTmOH43KhDJyATOzi3TlUVMDAb8FTJJeJIvyP5lAxxPxCLNMNuK7CkWfEvg0pnAifJK3Zhnp06jl4yP8kfdqQcktsQ-NDJ8wK9Z-Gx34k0NIqHn8AGPivaEat10VBnAe6wT3Sb6zZFmWJwb2DXux0"/>
+</div>
+<div class="flex flex-wrap gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">How It Works</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Partners</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Impact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+<div class="w-full max-w-7xl pt-md border-t border-outline-variant/30 flex justify-between items-center text-on-surface-variant">
+<p class="">© 2024 NeutroLoop Energy. All rights reserved.</p>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors">share</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Header scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('h-20', 'h-16');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        // Simple animation trigger for numbers
+        const stats = document.querySelectorAll('.font-bold.text-secondary-fixed');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-pulse');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        stats.forEach(stat => observer.observe(stat));
+    </script>
+</body></html>

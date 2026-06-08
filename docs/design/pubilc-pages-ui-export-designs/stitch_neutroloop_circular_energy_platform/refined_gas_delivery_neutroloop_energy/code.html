@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeutroLoop | Refined Gas Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#71978b",
+                      "primary": "#001812",
+                      "surface": "#f9f9f7",
+                      "surface-container": "#eeeeec",
+                      "background": "#f9f9f7",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#41655a",
+                      "surface-dim": "#dadad8",
+                      "secondary": "#006d37",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#f4f4f1",
+                      "on-secondary-fixed-variant": "#005228",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#414845",
+                      "on-tertiary-fixed": "#102000",
+                      "inverse-on-surface": "#f1f1ef",
+                      "on-primary-fixed": "#002019",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#c3ebdd",
+                      "outline": "#717975",
+                      "on-background": "#1a1c1b",
+                      "outline-variant": "#c1c8c4",
+                      "on-primary-fixed-variant": "#294d43",
+                      "on-secondary-fixed": "#00210c",
+                      "tertiary-fixed": "#baf474",
+                      "secondary-fixed-dim": "#4ae183",
+                      "on-tertiary-fixed-variant": "#2f4f00",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#6bfe9c",
+                      "inverse-surface": "#2f3130",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#a8cfc1",
+                      "on-tertiary-container": "#6b9e28",
+                      "on-secondary-container": "#00743a",
+                      "inverse-primary": "#a8cfc1",
+                      "tertiary-container": "#192e00",
+                      "surface-container-highest": "#e2e3e0",
+                      "on-surface": "#1a1c1b",
+                      "surface-variant": "#e2e3e0",
+                      "surface-container-high": "#e8e8e6",
+                      "surface-bright": "#f9f9f7",
+                      "tertiary": "#0b1700",
+                      "primary-container": "#062e25",
+                      "tertiary-fixed-dim": "#9fd75b",
+                      "secondary-fixed": "#6bfe9c",
+                      "logo-deep-green": "#1e401d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "lg": "48px",
+                      "container-margin": "24px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f7;
+            background-image: 
+                linear-gradient(rgba(0, 24, 18, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 24, 18, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(6, 46, 37, 0.05);
+            border-radius: 24px;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #1e401d 0%, #152d14 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-20 max-w-full mx-auto bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5">
+<div class="flex items-center gap-md">
+<img alt="NeutroLoop Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC56nBpmSBvbTK4CACWWT-fEa8OyPKjWIGIOz9AHDQtdCGv65J9F_AkiBmuXHVnEIAaDQNdLd5eJ-FHTMJnwDVzMZFnlAiCgPMNP9W2KYD3PBc1dt0zyOTxpgwTfVx9aEIeG8EOYh5Z3tIJdTd6jHUg86BXXoJqCmXCZFIA6t38_8glOGXHJ7vlR0v4_vWWC-M2D4NL3mN3rERe7Phyws3w9xSDm1vGRg9xb9gIxew8vy4qWhMlX-pg9wMzXQqsH9ZX2MA"/>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">How It Works</a>
+<a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Partners</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Impact</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="hidden md:block font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Login</button>
+<button class="gradient-btn text-white px-md py-sm rounded-full font-label-md text-label-md transition-all duration-200 hover:brightness-110 scale-95 active:scale-90">Request Waste Pickup</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[716px] flex items-center px-container-margin py-xl overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-xl items-center relative z-10">
+<div class="flex flex-col gap-md">
+<span class="bg-secondary/10 text-secondary px-sm py-xs rounded-full font-label-md text-label-md self-start">Premium Energy Solutions</span>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-primary leading-tight">Order Refined Gas Directly to Your Door</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        NeutroLoop makes clean energy access easier by allowing households to request refined gas delivery when needed. Sustainable power, delivered with precision.
+                    </p>
+<div class="flex flex-wrap gap-md mt-base">
+<button class="gradient-btn text-white px-xl py-md rounded-full font-headline-md text-headline-md hover:shadow-lg hover:shadow-logo-deep-green/20 transition-all">Order Gas</button>
+<button class="border border-primary text-primary px-xl py-md rounded-full font-headline-md text-headline-md hover:bg-primary/5 transition-all">Learn More</button>
+</div>
+</div>
+<div class="relative">
+<div class="glass-card p-base md:p-sm aspect-square relative z-10 overflow-hidden">
+<img class="w-full h-full object-cover rounded-[18px]" data-alt="A futuristic green delivery vehicle parked in a high-end sustainable residential neighborhood during a bright morning. The sunlight reflects off the vehicle's clean, white and lime-green body, which features the NeutroLoop logo. The setting is clean and lush with greenery, emphasizing an eco-friendly urban future. The atmosphere is professional, crisp, and high-tech." src="https://lh3.googleusercontent.com/aida/AP1WRLtZGIlT120udFVynq65KvYnaD2LhIAKOoAdfiffZUvPzrDv_PsxRqzhAh1_Vf9c6amod8V2J0hS1XHY13vP-34sBxmisU6E7ffXKdQzwfmVrKIRR-u9ac4-e7YjUT_hCrEz6VdmDVZ_LiHkuBW5034YABEq4vT54DxsOxUwod-chsrUlE9tf4dqV2KbjLG3mHzmQipxyePKe8gIln-X-moPUHH2Cf54K1phLzrk8fP8V9WKMGzNEiwILcOF"/>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-60 h-60 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+</div>
+</section>
+<!-- Services Bento Grid -->
+<section class="px-container-margin py-xl max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md auto-rows-[280px]">
+<!-- Live Tracking Card -->
+<div class="md:col-span-8 glass-card p-lg flex flex-col justify-between group overflow-hidden relative">
+<div class="relative z-10">
+<div class="flex items-center gap-sm mb-base text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Real-time Logistics</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary">Precision Delivery Tracking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mt-sm">
+                            Monitor your delivery in real-time from our refinery to your doorstep with GPS accuracy.
+                        </p>
+</div>
+<div class="absolute right-0 bottom-0 w-1/2 h-full hidden lg:block opacity-20 group-hover:opacity-40 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="A high-tech digital map interface showing a delivery route through a stylized city grid. The map features glowing green nodes and a smooth delivery truck icon moving along a path. The lighting is dark with vibrant neon green accents, highlighting the precision and technology of the tracking system. The aesthetic is sleek and corporate-modern." src="https://lh3.googleusercontent.com/aida/AP1WRLvpbchNgcXF4jIp3QVQzqQl0E6GX0zbO62tCoGCqMy3iBK83apoZs7PceKM9XVnZz4JL34kj3-sZMSHEPuOZRx4I8TKHw1j8qLODU5PfKZvt_m0sqavk7tRVW_XN7xoV_KnQ8ILAbuhVu4nGBimeRpWvD1UDk0wKvxvUx-Li6z3Al5k0nVNlkDCJgIzaTOTpRM5Fxu3LPRrcz_srsw6U3uZNq3UdGwakLJTZ-9qeCwrN2iQHmBCd27mS4Zm"/>
+</div>
+<div class="relative z-10">
+<button class="flex items-center gap-xs font-label-md text-label-md text-primary hover:gap-sm transition-all">
+                            VIEW LIVE TRACKER <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Subscription Card -->
+<div class="md:col-span-4 glass-card p-lg bg-primary text-white flex flex-col justify-between overflow-hidden">
+<div>
+<span class="material-symbols-outlined text-secondary-fixed text-4xl mb-md">calendar_today</span>
+<h3 class="font-headline-md text-headline-md mb-sm">NeutroFlow Subscriptions</h3>
+<p class="font-body-md text-body-md text-surface-variant/80">
+                            Never run out. Schedule recurring deliveries at a discounted rate.
+                        </p>
+</div>
+<button class="w-full bg-white text-primary font-label-md text-label-md py-sm rounded-lg hover:bg-logo-deep-green hover:text-white transition-colors">START SUBSCRIPTION</button>
+</div>
+<!-- Metrics Card -->
+<div class="md:col-span-4 glass-card p-lg flex flex-col justify-center items-center text-center">
+<span class="font-display-lg text-display-lg text-secondary">15%</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase mt-xs">Average Savings</span>
+<p class="font-body-md text-body-md mt-sm">On your annual energy bill through our refined gas efficiency program.</p>
+</div>
+<!-- Support Card -->
+<div class="md:col-span-4 glass-card p-lg flex flex-col justify-between">
+<div class="flex gap-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">24/7 Priority Support</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Round-the-clock assistance for all subscribers.</p>
+</div>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-dim"></div>
+<div class="flex items-center justify-center w-8 h-8 rounded-full border-2 border-white bg-logo-deep-green text-[10px] text-white">+24</div>
+</div>
+</div>
+<!-- Eco Impact Card -->
+<div class="md:col-span-4 glass-card p-lg relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary/5 group-hover:bg-secondary/10 transition-colors"></div>
+<div class="relative z-10 h-full flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary">eco</span>
+<h4 class="font-headline-md text-headline-md text-primary mt-base leading-tight">Carbon Neutral Fulfillment</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Every delivery is offset via our internal carbon sequestration initiative.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Order Form -->
+<section class="px-container-margin py-xl bg-surface-container/30 relative">
+<div class="max-w-4xl mx-auto glass-card p-md md:p-xl">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary">Instant Delivery Request</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Fill in your details for a real-time price quote.</p>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">DELIVERY ADDRESS</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">map</span>
+<input class="w-full pl-lg pr-md py-sm rounded-lg border-outline-variant focus:border-logo-deep-green focus:ring-1 focus:ring-logo-deep-green outline-none bg-white transition-all" placeholder="123 Eco Avenue, Sustainable City" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">GAS QUANTITY (LITERS)</label>
+<select class="w-full px-md py-sm rounded-lg border-outline-variant focus:border-logo-deep-green focus:ring-1 focus:ring-logo-deep-green outline-none bg-white transition-all">
+<option>Standard (50L)</option>
+<option>Medium (100L)</option>
+<option>Large (250L)</option>
+<option>Industrial (Custom)</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">PREFERRED SLOT</label>
+<input class="w-full px-md py-sm rounded-lg border-outline-variant focus:border-logo-deep-green focus:ring-1 focus:ring-logo-deep-green outline-none bg-white transition-all" type="datetime-local"/>
+</div>
+<div class="flex flex-col justify-end">
+<button class="gradient-btn text-white py-sm rounded-lg font-headline-md text-headline-md shadow-md hover:shadow-lg hover:brightness-110 transition-all" type="submit">Generate Quote</button>
+</div>
+</form>
+</div>
+</section>
+<!-- Newsletter / Footer Prep -->
+<section class="px-container-margin py-xl">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-lg bg-primary-container p-xl rounded-[40px] text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-[120px]"></div>
+<div class="relative z-10 max-w-xl">
+<h2 class="font-headline-lg text-headline-lg mb-sm">Join the Green Loop</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container">Get updates on service expansions and quarterly sustainability impact reports delivered to your inbox.</p>
+</div>
+<div class="relative z-10 flex w-full md:w-auto gap-sm">
+<input class="bg-white/10 border border-white/20 px-md py-sm rounded-full outline-none focus:bg-white/20 w-full md:w-64 placeholder:text-white/40" placeholder="email@example.com" type="email"/>
+<button class="bg-white text-primary px-lg py-sm rounded-full font-label-md text-label-md hover:bg-logo-deep-green hover:text-white transition-colors">Join</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-container-margin flex flex-col items-center gap-md bg-surface-container-lowest border-t border-outline-variant rounded-t-xl">
+<div class="flex flex-col md:flex-row justify-between w-full max-w-7xl gap-lg">
+<div class="flex flex-col gap-base">
+<img alt="NeutroLoop Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG_PJaiYW68C-sIVktqN_M0d17F6p_5uaU_P60PClKA6J4OonpQlyzNvi-iqn3uQH75Kb7b7bpomDjVdXU_a2s_tpuWJsaXKpn7SmW8AGEnuVtbeaXikMWET03Go9tXDQ-kb9fqAJWX2gQzhHrDtt_5-ds7vXY7WAmICz5PEKZ1pnjFIlzPsTn0YDlpRR1qzdGMlsaX5kepdEJQj7avMCscguzPWwHmpWP54-BPhLo3aCBMRB7YDgIkartHSgHCX27kjI"/>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-xs">Pioneering refined energy distribution for a carbon-neutral tomorrow.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-xl">
+<div class="flex flex-col gap-sm">
+<span class="font-label-md text-label-md text-primary uppercase">Company</span>
+<a class="text-on-surface-variant hover:text-logo-deep-green transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-logo-deep-green transition-colors" href="#">How It Works</a>
+<a class="text-on-surface-variant hover:text-logo-deep-green transition-colors" href="#">Impact</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-md text-label-md text-primary uppercase">Legal</span>
+<a class="text-on-surface-variant hover:text-logo-deep-green transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-logo-deep-green transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-md text-label-md text-primary uppercase">Contact</span>
+<a class="text-on-surface-variant hover:text-logo-deep-green transition-colors" href="#">Help Center</a>
+<a class="text-on-surface-variant hover:text-logo-deep-green transition-colors" href="#">Partner with us</a>
+</div>
+</div>
+</div>
+<div class="w-full max-w-7xl pt-xl border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-md opacity-80 hover:opacity-100 transition-opacity">
+<span class="text-on-surface-variant font-body-md text-body-md">© 2024 NeutroLoop Energy. All rights reserved.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:text-logo-deep-green transition-colors">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-logo-deep-green transition-colors">hub</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-logo-deep-green transition-colors">verified_user</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

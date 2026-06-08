@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeutroLoop | Household Waste Pickup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#71978b",
+                      "primary": "#001812",
+                      "surface": "#f9f9f7",
+                      "surface-container": "#eeeeec",
+                      "background": "#f9f9f7",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#41655a",
+                      "surface-dim": "#dadad8",
+                      "secondary": "#1d3d14",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#f4f4f1",
+                      "on-secondary-fixed-variant": "#005228",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#414845",
+                      "on-tertiary-fixed": "#102000",
+                      "inverse-on-surface": "#f1f1ef",
+                      "on-primary-fixed": "#002019",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#c3ebdd",
+                      "outline": "#717975",
+                      "on-background": "#1a1c1b",
+                      "outline-variant": "#c1c8c4",
+                      "on-primary-fixed-variant": "#294d43",
+                      "on-secondary-fixed": "#00210c",
+                      "tertiary-fixed": "#baf474",
+                      "secondary-fixed-dim": "#4ae183",
+                      "on-tertiary-fixed-variant": "#2f4f00",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#6bfe9c",
+                      "inverse-surface": "#2f3130",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#a8cfc1",
+                      "on-tertiary-container": "#6b9e28",
+                      "on-secondary-container": "#00743a",
+                      "inverse-primary": "#a8cfc1",
+                      "tertiary-container": "#192e00",
+                      "surface-container-highest": "#e2e3e0",
+                      "on-surface": "#1a1c1b",
+                      "surface-variant": "#e2e3e0",
+                      "surface-container-high": "#e8e8e6",
+                      "surface-bright": "#f9f9f7",
+                      "tertiary": "#0b1700",
+                      "primary-container": "#062e25",
+                      "tertiary-fixed-dim": "#9fd75b",
+                      "secondary-fixed": "#6bfe9c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "lg": "48px",
+                      "container-margin": "24px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f7;
+            background-image: 
+                linear-gradient(rgba(65, 101, 90, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(65, 101, 90, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(6, 46, 37, 0.04);
+        }
+        .logo-gradient-btn {
+            background: linear-gradient(135deg, #1d3d14 0%, #2a521e 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl flex justify-between items-center px-container-margin h-20 border-b border-white/20 shadow-sm shadow-primary/5">
+<div class="max-w-7xl mx-auto w-full flex justify-between items-center">
+<div class="h-12 w-fit">https://lh3.googleusercontent.com/aida-public/AB6AXuD3D0lPIDlhlFAwfJv5e6qYsoP4VNG61zBIfDprblu7JBH80gW-BMTHQCjBr8sLh6tiWZwJEDqSQxtqLbLaBRyNZzJMvGSFu6zqlBVSNkEFesQ4Om13C3B6H_0Vnui_doKFovQ_8WW4yn2_NvwONv9mEZ-bosRa-9uADfzb7gwE273_Wt77ay9LfgfujrkJAK0ol0EMV4tnEUkvd0P8bkVBKgdH8xLeTnJAqdvPCrErHyVi7jqAeLQpL_GM4EtR45J4Kns</div>
+<nav class="hidden md:flex gap-md items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">How It Works</a>
+<a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Partners</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Impact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="hidden md:block text-primary font-body-md hover:underline decoration-secondary">Login</button>
+<button class="logo-gradient-btn px-6 py-3 rounded-xl text-white font-bold shadow-md hover:brightness-110 active:scale-95 transition-all duration-200">
+                    Request Waste Pickup
+                </button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-xl">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-container-margin mb-xl">
+<div class="grid lg:grid-cols-2 gap-xl items-center">
+<div class="flex flex-col gap-md">
+<span class="inline-flex items-center gap-xs px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full w-fit font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">eco</span> RESIDENTIAL SERVICES
+                    </span>
+<h1 class="font-display-lg text-display-lg text-primary max-w-lg">
+                        Schedule Waste Pickup from Your Home
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Residents can request waste pickup, track collection history, and contribute to a cleaner energy future through our advanced circular economy network.
+                    </p>
+<div class="flex flex-wrap gap-sm">
+<button class="logo-gradient-btn px-xl py-4 rounded-xl text-white font-bold shadow-lg flex items-center gap-2 hover:scale-105 hover:brightness-110 transition-all">
+                            Book a Pickup <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-xl py-4 border-2 border-outline-variant rounded-xl text-primary font-bold hover:bg-surface-container-low transition-colors">
+                            View Schedule
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-secondary/5 rounded-[32px] blur-2xl group-hover:bg-secondary/10 transition-all"></div>
+<img alt="Modern waste collection" class="relative rounded-[24px] shadow-2xl w-full h-[500px] object-cover border border-white/20" data-alt="A clean, minimalist suburban driveway with modern sustainable waste bins designed in deep forest green and lime accents. The scene is bathed in bright, soft morning sunlight, emphasizing a high-tech sustainability aesthetic. The atmosphere is professional and orderly, highlighting the efficiency of a modern energy-focused waste management system for households." src="https://lh3.googleusercontent.com/aida/AP1WRLu_-spgLaVSnImNPGSIemOzG1tJ2qLi91X5kW_K8CFul2law7SsSdPQD_PZ3mnIFiS1TtG9t6EmoIZSTcYEfAZ88s_8zwdbolXI0ArOaDWS_VlSwRDNEfD9qJZVcOwQOLwNI-3TnOv9fDathYnfhpomlppWuAdcYOE8FnJDCHeQcJHr_2hSFodkP52fiLONWvVNDhSpPorEqvqjOEvtOscYIru_KBlt5EbIMVpqI9Kpc4z4Y-xnJVymQC5V"/>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Tracking & Stats -->
+<section class="max-w-7xl mx-auto px-container-margin mb-xl">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md h-full">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 glass-card p-xl rounded-[24px] flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">Track Collection History</h3>
+<p class="text-on-surface-variant max-w-sm mb-md">Monitor your household's contribution to renewable energy generation with real-time analytics.</p>
+<div class="flex gap-xl mt-md">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Total Pickups</p>
+<p class="font-display-lg text-[40px] text-secondary font-extrabold">24</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Energy Created</p>
+<p class="font-display-lg text-[40px] text-secondary font-extrabold">142 kWh</p>
+</div>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 w-1/2 h-full opacity-10">
+<span class="material-symbols-outlined text-[300px] select-none translate-x-12 translate-y-12">monitoring</span>
+</div>
+</div>
+<!-- Small Info Card 1 -->
+<div class="glass-card p-md rounded-[24px] flex flex-col justify-between border-l-4 border-l-secondary">
+<div class="p-4 bg-secondary/10 rounded-xl w-fit">
+<span class="material-symbols-outlined text-secondary">verified</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">Verified Impact</h4>
+<p class="text-on-surface-variant">Every kilogram of waste is tracked from pickup to energy conversion.</p>
+</div>
+</div>
+<!-- Small Info Card 2 -->
+<div class="glass-card p-md rounded-[24px] flex flex-col justify-between bg-primary-container text-on-primary-fixed">
+<div class="p-4 bg-white/10 rounded-xl w-fit">
+<span class="material-symbols-outlined text-secondary-fixed">calendar_today</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-white mb-2">Next Pickup</h4>
+<p class="text-white/70">Thursday, Oct 12th</p>
+<p class="text-white/50 text-label-md mt-1">Confirmed • 08:00 AM</p>
+</div>
+</div>
+<!-- Small Info Card 3 -->
+<div class="md:col-span-2 glass-card p-md rounded-[24px] flex items-center gap-md">
+<div class="flex-shrink-0 w-24 h-24 bg-surface-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[48px] text-secondary">energy_savings_leaf</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-1">Join the Loop Rewards</h4>
+<p class="text-on-surface-variant">Earn credits toward your utility bill for every successful waste diversion.</p>
+<a class="text-secondary font-bold text-label-md flex items-center gap-1 mt-2" href="#">Learn more <span class="material-symbols-outlined text-[18px]">open_in_new</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Acceptable Waste & Schedule Section -->
+<section class="max-w-7xl mx-auto px-container-margin grid md:grid-cols-2 gap-xl items-start">
+<!-- Left: Acceptable Waste -->
+<div class="flex flex-col gap-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Acceptable Waste Types</h2>
+<p class="text-on-surface-variant">To ensure efficient energy conversion, we accept specific organic and recyclable materials.</p>
+<div class="space-y-sm">
+<!-- Waste Item 1 -->
+<div class="group flex items-center justify-between p-md glass-card rounded-xl hover:border-secondary transition-all">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary text-[32px]">compost</span>
+<div>
+<h4 class="font-bold text-primary">Organic Matter</h4>
+<p class="text-label-md text-on-surface-variant">Food scraps, yard trimmings, degradable waste.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<!-- Waste Item 2 -->
+<div class="group flex items-center justify-between p-md glass-card rounded-xl hover:border-secondary transition-all">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary text-[32px]">description</span>
+<div>
+<h4 class="font-bold text-primary">Cellulose Materials</h4>
+<p class="text-label-md text-on-surface-variant">Cardboard, paper, wood pulp products.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<!-- Waste Item 3 -->
+<div class="group flex items-center justify-between p-md glass-card rounded-xl opacity-60">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-error text-[32px]">dangerous</span>
+<div>
+<h4 class="font-bold text-primary">Non-Convertibles</h4>
+<p class="text-label-md text-on-surface-variant">Glass, metal, hazardous chemicals.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error">cancel</span>
+</div>
+</div>
+</div>
+<!-- Right: Collection Schedule -->
+<div class="glass-card p-xl rounded-[32px] bg-white border-2 border-primary/5">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="font-headline-md text-headline-md text-primary">Weekly Schedule</h3>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="space-y-md">
+<div class="flex items-center gap-md border-b border-outline-variant pb-md">
+<div class="w-16 h-16 bg-surface-container rounded-xl flex flex-col items-center justify-center font-bold">
+<span class="text-label-md text-on-surface-variant uppercase">Mon</span>
+<span class="text-headline-md text-secondary">10</span>
+</div>
+<div>
+<p class="font-bold text-primary">Downtown District</p>
+<p class="text-label-md text-on-surface-variant">06:00 AM — 11:00 AM</p>
+</div>
+</div>
+<div class="flex items-center gap-md border-b border-outline-variant pb-md">
+<div class="w-16 h-16 bg-secondary text-white rounded-xl flex flex-col items-center justify-center font-bold shadow-lg shadow-secondary/20">
+<span class="text-label-md text-white/70 uppercase">Tue</span>
+<span class="text-headline-md">11</span>
+</div>
+<div>
+<p class="font-bold text-primary">North Harbor &amp; Residential</p>
+<p class="text-label-md text-on-surface-variant">07:00 AM — 12:00 PM</p>
+</div>
+</div>
+<div class="flex items-center gap-md border-b border-outline-variant pb-md">
+<div class="w-16 h-16 bg-surface-container rounded-xl flex flex-col items-center justify-center font-bold">
+<span class="text-label-md text-on-surface-variant uppercase">Wed</span>
+<span class="text-headline-md text-secondary">12</span>
+</div>
+<div>
+<p class="font-bold text-primary">West Gate Industrial</p>
+<p class="text-label-md text-on-surface-variant">08:00 AM — 01:00 PM</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-xl text-secondary font-bold hover:bg-secondary/10 py-4 rounded-xl transition-colors border-2 border-dashed border-secondary/30">
+                    Request Custom Pickup Window
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-container-margin flex flex-col items-center gap-md bg-surface-container-lowest border-t border-outline-variant rounded-t-xl">
+<div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-start gap-xl">
+<div class="flex flex-col gap-sm max-w-xs">
+<div class="h-12 w-fit mb-2">https://lh3.googleusercontent.com/aida-public/AB6AXuBDk5d1jB4SgKDyZer3ULoEy2YYSqCS4kExgDQMKOrUEXLDu3fVPRDsAJ106A172oSGWTYxYWcGLBX3uYanZ3kE5rZCfqpRaxFDGt0MLfThQukEph5NaqpLsCS6EWmTOSLVD5vw40vJXv5JnQkmP9teGC53l5RUyJFhpEG8AtU5axjcbjFLFxxFJJtAcAF8M6W8E2Q8EJo-XHAyhbb93F1QC6Ql7_Qqgd_ixwsgIwx572mQgeBnTtdD5aJhAEZnurQ7Xc0</div>
+<p class="text-on-surface-variant text-body-md">Pioneering the future of clean energy through advanced waste-to-energy circular solutions.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-xl">
+<div class="flex flex-col gap-sm">
+<p class="font-bold text-primary uppercase text-label-md">Platform</p>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">How It Works</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Impact</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-bold text-primary uppercase text-label-md">Services</p>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-bold text-secondary" href="#">Household</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Commercial</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Industrial</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-bold text-primary uppercase text-label-md">Legal</p>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="w-full h-px bg-outline-variant mt-xl opacity-30"></div>
+<div class="w-full flex flex-col md:flex-row justify-between items-center gap-md text-label-md text-on-surface-variant opacity-80">
+<p class="">© 2024 NeutroLoop Energy. All rights reserved.</p>
+<div class="flex gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">contact_support</span>
+</div>
+</div>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-8 right-8 logo-gradient-btn w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-white group hover:scale-110 active:scale-95 transition-all z-[60]">
+<span class="material-symbols-outlined text-[32px]">add_task</span>
+<span class="absolute right-full mr-4 bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Book Now</span>
+</button>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

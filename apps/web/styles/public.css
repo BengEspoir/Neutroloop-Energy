@@ -1,0 +1,14 @@
+.public-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgb(255 255 255 / 92%), rgb(255 255 255 / 92%)),
+    radial-gradient(circle at top left, rgb(167 244 50 / 22%), transparent 28%),
+    var(--color-white);
+}
+
+.subtle-grid-bg {
+  background-image:
+    linear-gradient(rgb(15 61 46 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 61 46 / 6%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

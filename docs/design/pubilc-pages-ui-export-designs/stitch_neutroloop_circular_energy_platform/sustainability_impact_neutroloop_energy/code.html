@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeutroLoop | Sustainability Impact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .grid-pattern {
+            background-image: linear-gradient(to right, rgba(6, 46, 37, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(6, 46, 37, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .lime-gradient {
+            background: linear-gradient(135deg, #6bfe9c 0%, #006d37 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom brand green from logo */
+        .bg-brand-green {
+            background-color: #1a3c0e;
+        }
+        .hover\:bg-brand-green-dark:hover {
+            background-color: #122909;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#71978b",
+                        "primary": "#001812",
+                        "surface": "#f9f9f7",
+                        "surface-container": "#eeeeec",
+                        "background": "#f9f9f7",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#41655a",
+                        "surface-dim": "#dadad8",
+                        "secondary": "#006d37",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f4f4f1",
+                        "on-secondary-fixed-variant": "#005228",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#414845",
+                        "on-tertiary-fixed": "#102000",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-primary-fixed": "#002019",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#c3ebdd",
+                        "outline": "#717975",
+                        "on-background": "#1a1c1b",
+                        "outline-variant": "#c1c8c4",
+                        "on-primary-fixed-variant": "#294d43",
+                        "on-secondary-fixed": "#00210c",
+                        "tertiary-fixed": "#baf474",
+                        "secondary-fixed-dim": "#4ae183",
+                        "on-tertiary-fixed-variant": "#2f4f00",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#6bfe9c",
+                        "inverse-surface": "#2f3130",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#a8cfc1",
+                        "on-tertiary-container": "#6b9e28",
+                        "on-secondary-container": "#00743a",
+                        "inverse-primary": "#a8cfc1",
+                        "tertiary-container": "#192e00",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-surface": "#1a1c1b",
+                        "surface-variant": "#e2e3e0",
+                        "surface-container-high": "#e8e8e6",
+                        "surface-bright": "#f9f9f7",
+                        "tertiary": "#0b1700",
+                        "primary-container": "#062e25",
+                        "tertiary-fixed-dim": "#9fd75b",
+                        "secondary-fixed": "#6bfe9c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "lg": "48px",
+                        "container-margin": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md grid-pattern min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-20 max-w-7xl mx-auto bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5 transition-all duration-300">
+<div class="flex items-center gap-md"><img alt="NeutroLoop Logo" class="h-10 w-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuF-U7m8j0KAJ51tznSueJDwXgp3WGM1xmc3s5uW_cQJaLszx4t1Tynai8PdZq_ueDmdl_F1GWvjvFS6kBqtnwlZQOmyyEiesl449KrAiXXzd3If6L7qdW3mXoFrwfdQqO-cVtnJHrFxk6o8EZm2P1ZkwY0AZgU-G-_0T76b1wMqSjYiyVHX7jrzPt-AzBy7obW65hkvH2GyKdECF9S7S6Oe6R2eVQwRUoQrPqk_HlSDHh-4xEepwqkbMmfKqrQ_s7NP0"/></div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">How It Works</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Partners</a>
+<a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary" href="#">Impact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-md py-sm font-label-md text-label-md text-primary hover:bg-surface-container-low rounded-xl transition-all">Login</button>
+<button class="px-md py-sm font-label-md text-label-md bg-brand-green text-on-primary rounded-xl hover:bg-brand-green-dark hover:scale-95 active:scale-90 transition-all duration-200 shadow-sm shadow-primary/10">Request Waste Pickup</button>
+</div>
+</nav>
+<main class="pt-32 pb-xl px-container-margin max-w-7xl mx-auto">
+<!-- Hero Section -->
+<header class="mb-xl text-center md:text-left max-w-3xl">
+<div class="inline-flex items-center gap-xs px-sm py-1 bg-secondary/10 text-secondary rounded-full mb-md">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+<span class="font-label-md text-[12px] tracking-widest uppercase">Global Impact Report 2024</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-md">Measuring Cleaner Communities and Smarter Energy</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Through innovative circular economy practices, we are transforming municipal waste into renewable energy assets. Our data-driven approach ensures every kilogram of waste contributes to a more sustainable future.</p>
+</header>
+<!-- Impact Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-md mb-xl">
+<!-- Main Featured Card: Waste Diverted -->
+<div class="md:col-span-8 glass-card rounded-2xl p-lg flex flex-col justify-between min-h-[400px] shadow-sm shadow-primary/5 hover:shadow-md transition-all group overflow-hidden relative">
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-md">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="recycling">recycling</span>
+<span class="font-label-md text-secondary">+12% vs last year</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface-variant mb-xs">Waste Diverted</h3>
+<div class="flex items-baseline gap-xs">
+<span class="text-[64px] font-extrabold text-primary leading-none counter" data-target="842000">842,000</span>
+<span class="font-headline-md text-on-surface-variant">Metric Tons</span>
+</div>
+</div>
+<div class="mt-lg relative z-10">
+<p class="font-body-md text-on-surface-variant mb-md max-w-md">Our network of smart collection centers has successfully diverted massive volumes of organic waste from landfills, preventing methane release.</p>
+<div class="w-full h-24 flex items-end gap-1">
+<div class="flex-1 lime-gradient rounded-t-lg transition-all duration-1000 h-[40%]" style="transition-delay: 100ms"></div>
+<div class="flex-1 lime-gradient rounded-t-lg transition-all duration-1000 h-[60%]" style="transition-delay: 200ms"></div>
+<div class="flex-1 lime-gradient rounded-t-lg transition-all duration-1000 h-[55%]" style="transition-delay: 300ms"></div>
+<div class="flex-1 lime-gradient rounded-t-lg transition-all duration-1000 h-[80%]" style="transition-delay: 400ms"></div>
+<div class="flex-1 lime-gradient rounded-t-lg transition-all duration-1000 h-[95%]" style="transition-delay: 500ms"></div>
+</div>
+</div>
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors"></div>
+</div>
+<!-- Gas Produced -->
+<div class="md:col-span-4 glass-card rounded-2xl p-lg flex flex-col justify-between shadow-sm shadow-primary/5">
+<div>
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="propane_tank">propane_tank</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Gas Produced</h3>
+<div class="mt-sm">
+<span class="text-[42px] font-bold text-secondary leading-none counter" data-target="2.4">2.4</span>
+<span class="font-headline-md text-on-surface-variant">M m³</span>
+</div>
+</div>
+<div class="mt-md">
+<div class="flex justify-between text-label-md mb-xs">
+<span class="">Production Efficiency</span>
+<span class="">94%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full lime-gradient w-[94%]"></div>
+</div>
+</div>
+</div>
+<!-- CO2 Reduced -->
+<div class="md:col-span-4 glass-card rounded-2xl p-lg flex flex-col items-center text-center shadow-sm shadow-primary/5 bg-primary text-on-primary">
+<span class="material-symbols-outlined text-secondary-fixed text-5xl mb-md" data-icon="cloud_done">cloud_done</span>
+<h3 class="font-headline-md text-headline-md mb-xs">CO2 Reduced</h3>
+<span class="text-[48px] font-bold text-on-primary leading-none mb-md counter" data-target="156">156</span>
+<p class="font-body-md text-on-primary-container">Equivalent to taking 34,000 cars off the road for an entire year.</p>
+</div>
+<!-- Households Served -->
+<div class="md:col-span-4 glass-card rounded-2xl p-lg shadow-sm shadow-primary/5 relative overflow-hidden group">
+<img alt="Neighborhood" class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:scale-110 transition-transform duration-700" data-alt="A modern sustainable residential neighborhood with sleek glass-fronted houses integrated with lush green park systems. The lighting is soft morning sun, creating a clean eco-friendly atmosphere with a sophisticated teal and soft grey palette, illustrating the successful integration of renewable energy into community living." src="https://lh3.googleusercontent.com/aida/AP1WRLt6fa2UZdoPdDVQi55ve1TeXJAkFewhXRQ5NBnNyUd5qnZ70-CZBGuSw_zaUXheAcfSi1UD6GTweuW8hmwy_dUiKlrJ3BuwG8_198f-lV_rK_6_uD35iXpqwVU5v-QhDa0BxFU0XK-tbYKfUr3uYFqH_2rOvD0geNdXJbQNBwV39EPpxRWAX4h9vc2VblTv2zUqkdkpQBu_VT7BmTJ_XEh85CGzMOS0U2PkBy1FgSq0xi5lMUZZTMRsOuqN"/>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-primary mb-md">Households Served</h3>
+<div class="flex items-center gap-md">
+<div class="text-[48px] font-bold text-secondary counter" data-target="12450">12,450</div>
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-dim"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-high"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-low"></div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant mt-md">Reliable clean energy delivered directly to municipal grids across 14 cities.</p>
+</div>
+</div>
+<!-- Partners Onboarded -->
+<div class="md:col-span-4 glass-card rounded-2xl p-lg flex flex-col justify-center shadow-sm shadow-primary/5">
+<h3 class="font-headline-md text-headline-md text-primary mb-md">Partners Onboarded</h3>
+<div class="grid grid-cols-3 gap-md opacity-40 grayscale group-hover:grayscale-0 transition-all">
+<div class="h-8 bg-on-surface-variant/20 rounded-md"></div>
+<div class="h-8 bg-on-surface-variant/20 rounded-md"></div>
+<div class="h-8 bg-on-surface-variant/20 rounded-md"></div>
+<div class="h-8 bg-on-surface-variant/20 rounded-md"></div>
+<div class="h-8 bg-on-surface-variant/20 rounded-md"></div>
+<div class="h-8 bg-on-surface-variant/20 rounded-md"></div>
+</div>
+<div class="mt-lg">
+<span class="text-[32px] font-bold text-primary counter" data-target="85">85</span>
+<span class="font-label-md text-on-surface-variant uppercase ml-xs">Municipalities</span>
+</div>
+</div>
+</section>
+<!-- Visualization Section -->
+<section class="glass-card rounded-2xl p-lg md:p-xl shadow-sm shadow-primary/5 mb-xl">
+<div class="grid md:grid-cols-2 gap-xl items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-md">The Energy Conversion Loop</h2>
+<p class="font-body-lg text-on-surface-variant mb-lg">Our proprietary thermal processing unit (TPU) achieves a 92% conversion efficiency rate, the highest in the industry. Watch how we close the loop on urban waste.</p>
+<ul class="space-y-md">
+<li class="flex items-start gap-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="font-bold text-on-secondary-container">1</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] text-primary">Smart Sorting</h4>
+<p class="text-on-surface-variant">AI-driven sensors identify and categorize high-yield organic materials.</p>
+</div>
+</li>
+<li class="flex items-start gap-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="font-bold text-on-secondary-container">2</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] text-primary">Controlled Digestion</h4>
+<p class="text-on-surface-variant">Anaerobic processes break down material into biogas and nutrient-rich bio-solids.</p>
+</div>
+</li>
+</ul>
+<div class="mt-lg">
+<button class="px-lg py-md font-label-md text-label-md bg-brand-green text-on-primary rounded-xl hover:bg-brand-green-dark transition-colors shadow-lg shadow-brand-green/20">Learn More About TPU</button>
+</div>
+</div>
+<div class="relative aspect-square rounded-2xl overflow-hidden bg-primary shadow-2xl shadow-primary/20">
+<img alt="Energy Plant" class="w-full h-full object-cover mix-blend-overlay opacity-80" data-alt="A close-up macro shot of highly technical renewable energy machinery, showing polished steel pipes and glowing green digital interface displays. The lighting is dramatic with deep forest green shadows and bright lime green highlights, conveying precision engineering and clean technology in a high-contrast cinematic style." src="https://lh3.googleusercontent.com/aida/AP1WRLuNLBc4-eHIacxUdh2EHvlyWy1yDY0foo7Fu3L05Qt6qmJN7o7EtP3LU-uQMekbN3vD9lBuASrv17THv7kZZtIdxySzu0vT4S_0qLc25UC63Xj3SjdduGuOqWFmyJAZ1Vz9Sl3IHDKB6CSHeDYbi3qus5GiPg4MthOuCi2pGuLbv0Vkn9ltbbzeEh8SIiBVV-strK8aY3qU2-A1S_K_VGVW5Vaae5A0MhmmUcv_JPdzIMNiJeUWKBV0jZRj"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="w-20 h-20 rounded-full bg-brand-green text-on-secondary flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-container-margin flex flex-col items-center gap-md bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col items-center gap-sm mb-lg"><img alt="NeutroLoop Logo" class="h-12 w-auto object-cover mb-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK3DIXKhYivBNj9OaIUpLF-u4dlTKUwHfjCiL2K0Ld3F4FSP870_QCx0B78aL9K_jIMLKM5UvQqfpeTpfjOWgoK9f9YXDOZ0bogYoOpSvwWrRRt3QLHBe2YI9wiJni9hqZnKHqzBt-ZIxW0nNe86wupDrsaeljHzvqwnQlkVO-1EZtQoySi9Vq3eN5TGDLkLbj5BHrWa1nf2OYc2M2owMJgf3FVyL1EX9I_RB-Wqo5VJSH57sTeyIgGchrS1nl78kjkXc"/><p class="text-on-surface-variant font-body-md text-center max-w-sm">Driving the global transition to a waste-free energy future.</p></div>
+<div class="flex flex-wrap justify-center gap-md md:gap-xl mb-lg">
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">How It Works</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Services</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Partners</a>
+<a class="font-body-md text-secondary font-bold" href="#">Impact</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="w-full border-t border-outline-variant/30 pt-lg flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="text-on-surface-variant font-label-md">© 2024 NeutroLoop Energy. All rights reserved.</p>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary" data-icon="share">share</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary" data-icon="public">public</span>
+</div>
+</div>
+</footer>
+<script>
+        // Number Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target.toLocaleString();
+                }
+            });
+        };
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelector('section').childNodes.forEach(child => {
+            if (child.nodeType === 1) observer.observe(child);
+        });
+
+        // Simple Nav Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('py-2', 'h-16');
+                nav.classList.remove('h-20');
+            } else {
+                nav.classList.remove('py-2', 'h-16');
+                nav.classList.add('h-20');
+            }
+        });
+    </script>
+</body></html>

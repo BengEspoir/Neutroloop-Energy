@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeutroLoop Operational Center - Station Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f9f9f7",
+                    "on-background": "#1a1c1b",
+                    "on-tertiary-fixed": "#102000",
+                    "tertiary-container": "#192e00",
+                    "on-surface": "#1a1c1b",
+                    "on-secondary-fixed": "#00210c",
+                    "surface-bright": "#f9f9f7",
+                    "background": "#f9f9f7",
+                    "on-primary-fixed-variant": "#294d43",
+                    "secondary-fixed": "#6bfe9c",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#2f4f00",
+                    "inverse-on-surface": "#f1f1ef",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#9fd75b",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f4f4f1",
+                    "secondary": "#006d37",
+                    "on-tertiary-container": "#6b9e28",
+                    "inverse-primary": "#a8cfc1",
+                    "surface-tint": "#41655a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#baf474",
+                    "primary-fixed": "#c3ebdd",
+                    "secondary-fixed-dim": "#4ae183",
+                    "secondary-container": "#6bfe9c",
+                    "primary-fixed-dim": "#a8cfc1",
+                    "inverse-surface": "#2f3130",
+                    "on-secondary-fixed-variant": "#005228",
+                    "surface-container": "#eeeeec",
+                    "on-surface-variant": "#414845",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#71978b",
+                    "on-secondary-container": "#00743a",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#717975",
+                    "surface-dim": "#dadad8",
+                    "primary-container": "#062e25",
+                    "on-primary-fixed": "#002019",
+                    "outline-variant": "#c1c8c4",
+                    "surface-container-highest": "#e2e3e0",
+                    "surface-variant": "#e2e3e0",
+                    "surface-container-high": "#e8e8e6",
+                    "tertiary": "#0b1700",
+                    "primary": "#001812",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "container-margin": "24px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f7;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+        }
+        .lime-gradient {
+            background: linear-gradient(135deg, #6bfe9c 0%, #4ae183 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-secondary-container">
+<!-- SideNavBar -->
+<aside class="w-72 h-screen fixed left-0 top-0 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-white/20 flex flex-col p-6 h-full shadow-sm z-[60] hidden md:flex">
+<div class="mb-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">NeutroLoop</h1>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-70">Operational Center</p>
+</div>
+<nav class="flex-1 space-y-2 overflow-y-auto">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-container bg-secondary-container rounded-lg font-bold active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-body-md">Station Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="engineering">engineering</span>
+<span class="font-body-md">Gas Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-body-md">Refill Requests</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="ev_station">ev_station</span>
+<span class="font-body-md">Stock Alerts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md">Station Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
+<span class="font-body-md">Profile</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/30 space-y-2">
+<button class="w-full lime-gradient text-primary font-bold py-3 rounded-xl shadow-md active:scale-95 transition-transform mb-4">
+                Upgrade Plan
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="h-16 fixed top-0 right-0 left-0 md:left-72 z-50 backdrop-blur-2xl border-b border-white/10 flex items-center justify-between px-gutter w-full bg-surface-bright/80 shadow-sm">
+<div class="flex items-center gap-md">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant pointer-events-none">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-label-md focus:ring-2 focus:ring-secondary/50 w-64 transition-all" placeholder="Search operational data..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative p-2 text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface-bright"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a mature station manager in business casual attire. The lighting is soft and directional, with a blurred high-tech office background. The aesthetic is clean, modern, and trustworthy, reflecting a professional corporate energy environment with subtle green accents." src="https://lh3.googleusercontent.com/aida/AP1WRLuVBJVSp1cx29fA9OgBl9Skm9Yqs2o2NbupWahOuQqMWddHisACo3b6xScjj65sULV9qzrmVWLfxS7rXx00G1oiSKYDk6b1252sk12HHvqBu_3n5NgWS_VAmD355z90PxVvgqrxuLS0OayJjnx8ofI1nvFvF9kDMlUV7mI0-QG3hX1NMxz8gHA7aVlddU2VIbI_L6Zw14FewUpZjjp4i3jesxSHv2rV9BqMqjq0ciSXQ6L05a7vUDkP2X2G"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-lg px-gutter md:ml-72 min-h-screen">
+<div class="max-w-7xl mx-auto space-y-lg">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-primary">Station operations overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Monitor gas stock, manage sales, and keep your station ready for customers.</p>
+</div>
+<div class="flex flex-wrap gap-base">
+<button class="glass-card flex items-center gap-2 px-4 py-2 text-label-md hover:bg-surface-container-high transition-all border-none shadow-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        Aug 24, 2024
+                    </button>
+<button class="lime-gradient text-primary px-6 py-2 rounded-full font-bold shadow-md hover:shadow-lg active:scale-95 transition-all text-label-md">
+                        Record Sale
+                    </button>
+</div>
+</section>
+<!-- Metric Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="glass-card p-6 flex flex-col justify-between group hover:shadow-lg transition-all border-l-4 border-l-secondary">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-secondary-container/30 rounded-lg text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</span>
+<span class="text-secondary font-bold text-label-md">+2.5%</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md">Available Gas Stock</p>
+<h3 class="text-display-lg font-display-lg mt-1">4,200 <span class="text-headline-md font-normal opacity-50">L</span></h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group hover:shadow-lg transition-all">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-tertiary-container/30 rounded-lg text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</span>
+<span class="text-on-surface-variant font-bold text-label-md">Today</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md">Daily Sales</p>
+<h3 class="text-display-lg font-display-lg mt-1">$1,850</h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group hover:shadow-lg transition-all">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-surface-container-highest rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</span>
+<span class="text-on-surface-variant font-bold text-label-md">Active</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md">Pending Refill Requests</p>
+<h3 class="text-display-lg font-display-lg mt-1">3</h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group hover:shadow-lg transition-all border-l-4 border-l-error">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-error-container/50 rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</span>
+<span class="text-error font-bold text-label-md">Critical</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md">Low Stock Alerts</p>
+<h3 class="text-display-lg font-display-lg mt-1">1</h3>
+</div>
+</div>
+</section>
+<!-- Main Layout: Quick Actions & Inventory -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Quick Actions (Left Rail) -->
+<section class="lg:col-span-3 space-y-md">
+<h3 class="font-headline-md text-headline-md text-primary">Quick Actions</h3>
+<div class="flex flex-col gap-base">
+<button class="flex items-center gap-3 w-full p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl hover:bg-secondary-container/20 hover:border-secondary transition-all group text-left">
+<span class="material-symbols-outlined text-secondary" data-icon="add_circle">add_circle</span>
+<span class="font-label-md text-on-surface font-bold">Update Stock</span>
+</button>
+<button class="flex items-center gap-3 w-full p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl hover:bg-secondary-container/20 hover:border-secondary transition-all group text-left">
+<span class="material-symbols-outlined text-secondary" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-label-md text-on-surface font-bold">Record Sale</span>
+</button>
+<button class="flex items-center gap-3 w-full p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl hover:bg-secondary-container/20 hover:border-secondary transition-all group text-left">
+<span class="material-symbols-outlined text-secondary" data-icon="local_gas_station">local_gas_station</span>
+<span class="font-label-md text-on-surface font-bold">Request Refill</span>
+</button>
+<button class="flex items-center gap-3 w-full p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl hover:bg-secondary-container/20 hover:border-secondary transition-all group text-left">
+<span class="material-symbols-outlined text-secondary" data-icon="assessment">assessment</span>
+<span class="font-label-md text-on-surface font-bold">Generate Report</span>
+</button>
+</div>
+<!-- Visual Callout: Refined Energy -->
+<div class="relative overflow-hidden rounded-3xl h-64 mt-lg group">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A clean, industrial gas storage facility at dusk. Large white storage tanks are illuminated by architectural cool-white lighting, reflecting on pristine concrete surfaces. The scene is shot with a cinematic wide lens, emphasizing the precision and cleanliness of NeutroLoop's modern energy infrastructure in a professional, high-tech setting." src="https://lh3.googleusercontent.com/aida/AP1WRLtpEHnDwW1ubnDXLZiyI87WIVMRc5XjA5Voi04YO4B9DCvh8XDwHcyhYrzRhwD34I5aF8_-ruNlw_TcpQtz4NFfgg3ijKTSGLWCvPB5scI1xkGHhi1pIjiEaBvjO26TX0T9FmB3vyJmQx3vpKzP56p22ppkARqzw8cvO34zp5O9NyFCK7sC_v8xslBUIriRl4A_wGMCqeX2cvtXIY0TOyJkGG293h1bWD6QhhJEEXw24CFEktQlxoXXbqeZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent p-6 flex flex-col justify-end">
+<h4 class="text-on-primary font-bold">Optimizing Refills</h4>
+<p class="text-on-primary/70 text-sm">Next delivery expected in 14 hours.</p>
+</div>
+</div>
+</section>
+<!-- Station Inventory (Main Section) -->
+<section class="lg:col-span-9 space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-primary">Station Inventory</h3>
+<button class="text-secondary font-bold text-label-md flex items-center gap-1 hover:underline">
+                            View All Items <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Inventory Card 1 -->
+<div class="glass-card p-md border-t-4 border-t-secondary-container flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-primary">Premium Refined Gas</h4>
+<p class="text-label-md text-on-surface-variant">Core Industrial Fuel</p>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Stable</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-2xl">
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">Available</p>
+<p class="text-headline-md text-primary">3,150 L</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl">
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">Capacity</p>
+<p class="text-headline-md text-primary">5,000 L</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="font-bold text-primary">75%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full lime-gradient rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant pt-2 border-t border-outline-variant/20">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                Last Updated: 24 mins ago
+                            </div>
+</div>
+<!-- Inventory Card 2 -->
+<div class="glass-card p-md border-t-4 border-t-error flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-primary">Standard Diesel X</h4>
+<p class="text-label-md text-on-surface-variant">Fleet Logistics Grade</p>
+</div>
+<span class="bg-error-container text-error px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Low Stock</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-2xl">
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">Available</p>
+<p class="text-headline-md text-primary">1,050 L</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl">
+<p class="text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">Capacity</p>
+<p class="text-headline-md text-primary">8,000 L</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="font-bold text-error">13.1%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 13.1%"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant pt-2 border-t border-outline-variant/20">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                Last Updated: 5 mins ago
+                            </div>
+</div>
+</div>
+<!-- Recent Sales Activity Table -->
+<div class="glass-card mt-lg overflow-hidden border-none">
+<div class="px-md py-4 bg-surface-container-highest/30 flex items-center justify-between">
+<h4 class="font-bold text-on-surface">Recent Sales Logs</h4>
+<span class="text-label-md text-on-surface-variant">Showing last 5 records</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="border-b border-outline-variant/30 text-label-md text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="px-md py-4 font-bold">Transaction ID</th>
+<th class="px-md py-4 font-bold">Product</th>
+<th class="px-md py-4 font-bold">Quantity</th>
+<th class="px-md py-4 font-bold">Amount</th>
+<th class="px-md py-4 font-bold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-body-md">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-4 font-mono text-sm">#TX-90210</td>
+<td class="px-md py-4">Premium Gas</td>
+<td class="px-md py-4">450 L</td>
+<td class="px-md py-4 font-bold">$1,215.00</td>
+<td class="px-md py-4"><span class="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded text-[10px] font-bold">COMPLETED</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-4 font-mono text-sm">#TX-90211</td>
+<td class="px-md py-4">Standard Diesel</td>
+<td class="px-md py-4">120 L</td>
+<td class="px-md py-4 font-bold">$324.00</td>
+<td class="px-md py-4"><span class="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded text-[10px] font-bold">COMPLETED</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-4 font-mono text-sm">#TX-90212</td>
+<td class="px-md py-4">Premium Gas</td>
+<td class="px-md py-4">110 L</td>
+<td class="px-md py-4 font-bold">$297.00</td>
+<td class="px-md py-4"><span class="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded text-[10px] font-bold">COMPLETED</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed per rules for Details/Focused screens, but active on Home/Dashboard -->
+<button class="fixed bottom-gutter right-gutter w-14 h-14 rounded-2xl lime-gradient shadow-xl text-primary flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined font-bold">add</span>
+</button>
+<script>
+        // Micro-interactions and simple visual effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add a slight movement effect to glass cards on hover
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        });
+    </script>
+</body></html>

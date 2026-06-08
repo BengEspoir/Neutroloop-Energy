@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeutroLoop | Super Admin Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f9f9f7",
+                      "on-background": "#1a1c1b",
+                      "on-tertiary-fixed": "#102000",
+                      "tertiary-container": "#192e00",
+                      "on-surface": "#1a1c1b",
+                      "on-secondary-fixed": "#00210c",
+                      "surface-bright": "#f9f9f7",
+                      "background": "#f9f9f7",
+                      "on-primary-fixed-variant": "#294d43",
+                      "secondary-fixed": "#6bfe9c",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#2f4f00",
+                      "inverse-on-surface": "#f1f1ef",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#9fd75b",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f4f4f1",
+                      "secondary": "#006d37",
+                      "on-tertiary-container": "#6b9e28",
+                      "inverse-primary": "#a8cfc1",
+                      "surface-tint": "#41655a",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#baf474",
+                      "primary-fixed": "#c3ebdd",
+                      "secondary-fixed-dim": "#4ae183",
+                      "secondary-container": "#6bfe9c",
+                      "primary-fixed-dim": "#a8cfc1",
+                      "inverse-surface": "#2f3130",
+                      "on-secondary-fixed-variant": "#005228",
+                      "surface-container": "#eeeeec",
+                      "on-surface-variant": "#414845",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#71978b",
+                      "on-secondary-container": "#00743a",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#717975",
+                      "surface-dim": "#dadad8",
+                      "primary-container": "#062e25",
+                      "on-primary-fixed": "#002019",
+                      "outline-variant": "#c1c8c4",
+                      "surface-container-highest": "#e2e3e0",
+                      "surface-variant": "#e2e3e0",
+                      "surface-container-high": "#e8e8e6",
+                      "tertiary": "#0b1700",
+                      "primary": "#001812",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "container-margin": "24px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "lg": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f7;
+            background-image: 
+                linear-gradient(rgba(6, 46, 37, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 46, 37, 0.02) 1px, transparent 1px);
+            background-size: 32px 32px;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 4px 30px rgba(6, 46, 37, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen">
+<!-- SideNavBar (Shared Component Anchor) -->
+<aside class="w-72 h-screen fixed left-0 top-0 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-white/20 shadow-sm flex flex-col p-6 z-[60] overflow-y-auto" id="sidebar">
+<div class="mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">eco</span>
+                NeutroLoop
+            </h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Operational Center</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Navigation Logic: Executive Overview -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-container bg-secondary-container rounded-lg font-bold transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Executive Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Admin Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-body-md text-body-md">System Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Financial Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="engineering">engineering</span>
+<span class="font-body-md text-body-md">Operational Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="lock_person">lock_person</span>
+<span class="font-body-md text-body-md">Role Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
+<span class="font-body-md text-body-md">Platform Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-md text-body-md">Audit Logs</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-surface-container">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-error/80 hover:text-error hover:bg-error-container/20 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-72 min-h-screen pb-xl">
+<!-- TopNavBar (Shared Component Anchor) -->
+<header class="h-16 fixed top-0 right-0 left-72 z-50 backdrop-blur-2xl border-b border-white/10 bg-surface-bright/80 flex items-center justify-between px-gutter shadow-sm">
+<div class="flex items-center gap-4 w-1/2">
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-secondary/50 rounded-lg transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-label-md focus:ring-0" placeholder="Global search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative hover:text-secondary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:text-secondary transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-surface-container">
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border-2 border-secondary/20 object-cover" data-alt="A professional headshot of a senior technology executive in a well-lit office setting. He is wearing a dark, minimalist sweater and has a friendly, authoritative expression. The background features blurred architectural elements and hints of greenery, aligning with a sustainable high-tech corporate identity." src="https://lh3.googleusercontent.com/aida/AP1WRLsLRm7S4U8PVbQHyz1phCcSBvzwNrNtm-F9Wo69uhfTABqqDBZAN-AHarGJTRa3H6gs0N_xoUEKUu7f047JD3OPvuVgDSZVh-lTbcW-b_tLKzYizT-0HryZIDSvQ84wRxDWYzqPo-osX4vhd6gei1fbgi8aAvr9-loGCMC6A5FwIN3yIS0cpjaqyljlp_dVmRVrDfLzEcRgisK6KnI9ouO9tfnIFCUumOOQj0tRgBA6ssklwmPhDnepCgMt"/>
+<span class="font-label-md text-label-md text-primary font-bold">Alex Thorne</span>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="mt-16 px-gutter pt-lg">
+<!-- Hero Header -->
+<div class="mb-lg flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary tracking-tight">Executive business overview.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-2">Track NeutroLoop’s growth, sustainability performance, revenue, logistics, and operational health.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-high text-on-surface px-6 py-2.5 rounded-full font-label-md text-label-md flex items-center gap-2 hover:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined">download</span> Export Report
+                    </button>
+<button class="bg-gradient-to-r from-secondary to-[#4ae183] text-white px-8 py-2.5 rounded-full font-label-md text-label-md shadow-lg shadow-secondary/20 hover:opacity-90 active:scale-95 transition-all">
+                        Platform Controls
+                    </button>
+</div>
+</div>
+<!-- Metric Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-gutter mb-lg">
+<div class="glass-card p-6 flex flex-col justify-between group cursor-default hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/30 rounded-lg text-on-secondary-container">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-secondary font-bold text-[12px] flex items-center">+12.5%</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Total Revenue</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">$1.2M</h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group cursor-default hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-fixed/30 rounded-lg text-on-tertiary-container">
+<span class="material-symbols-outlined">recycling</span>
+</div>
+<span class="text-secondary font-bold text-[12px] flex items-center">+8.2%</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Waste Processed</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">2,450 T</h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group cursor-default hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed/30 rounded-lg text-on-primary-container">
+<span class="material-symbols-outlined">local_gas_station</span>
+</div>
+<span class="text-on-surface-variant font-bold text-[12px] flex items-center">Stable</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Gas Produced</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">850k L</h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group cursor-default hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/30 rounded-lg text-on-secondary-container">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-secondary font-bold text-[12px] flex items-center">+4k</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Active Users</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">5.2k</h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group cursor-default hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-fixed/30 rounded-lg text-on-tertiary-container">
+<span class="material-symbols-outlined">handshake</span>
+</div>
+<span class="text-secondary font-bold text-[12px] flex items-center">+3</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Active Partners</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">42</h3>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between group cursor-default hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed/30 rounded-lg text-on-primary-container">
+<span class="material-symbols-outlined">ev_station</span>
+</div>
+<span class="text-error font-bold text-[12px] flex items-center">-1</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Active Stations</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">12</h3>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Monthly Revenue Chart (Large) -->
+<div class="lg:col-span-8 glass-card p-8">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Monthly Revenue</h4>
+<p class="text-on-surface-variant text-label-md font-label-md">Gross earnings across all active bioreactor zones</p>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg text-label-md focus:ring-0 px-4 py-2">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-4">
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[40%]">
+<div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-lg"></div>
+</div>
+<span class="text-label-md mt-4 text-on-surface-variant">Jan</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-surface-container-highest rounded-t-lg h-[60%]"></div>
+<span class="text-label-md mt-4 text-on-surface-variant">Feb</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-surface-container-highest rounded-t-lg h-[55%]"></div>
+<span class="text-label-md mt-4 text-on-surface-variant">Mar</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-gradient-to-t from-secondary to-secondary-fixed rounded-t-lg h-[85%] shadow-lg shadow-secondary/10"></div>
+<span class="text-label-md mt-4 text-primary font-bold">Apr</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-surface-container-highest rounded-t-lg h-[70%]"></div>
+<span class="text-label-md mt-4 text-on-surface-variant">May</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-surface-container-highest rounded-t-lg h-[92%]"></div>
+<span class="text-label-md mt-4 text-on-surface-variant">Jun</span>
+</div>
+</div>
+</div>
+<!-- Operational Efficiency & Stats (Side) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-card p-6 flex-1">
+<h4 class="font-headline-md text-headline-md text-primary mb-4">Operational Efficiency</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-label-md mb-2">
+<span class="text-on-surface-variant">Logistics Latency</span>
+<span class="font-bold text-secondary">94% Optimal</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-secondary-fixed w-[94%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-md mb-2">
+<span class="text-on-surface-variant">Refinery Uptime</span>
+<span class="font-bold text-secondary">99.8%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-secondary-fixed w-[99.8%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-md mb-2">
+<span class="text-on-surface-variant">Partner Fulfillment</span>
+<span class="font-bold text-on-surface-variant">82%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-on-surface-variant/40 w-[82%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 overflow-hidden relative group">
+<img alt="Sustainable Energy Infrastructure" class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:scale-105 transition-transform duration-700" data-alt="A high-angle view of a modern bio-energy station surrounded by lush greenery and integrated solar panels. The lighting is early morning sun, casting soft, long shadows and highlighting the clean, white architectural lines of the facility. The atmosphere is peaceful, clean, and futuristic, representing the NeutroLoop vision of high-tech sustainability." src="https://lh3.googleusercontent.com/aida/AP1WRLs5HikrjwO_fqq1SdfYpqTO-D-jHojqov0oI_6oqOcSbHthOX8Q6ytAsrOsiKRWga3cJZt2-yRWbzB91VZdnHlZHmlS0zy1OcpdHHIBsQIYWdXaL04fmKmXRXfH1vOAIf6gm_0gD_awFTEQGOksSDGq5Phu27EZ1vtKZjfc_LZ9KSm8eZuaE6EsOJxAtIVxS-H_jrCUY_mJEx37AG2233YfPXt4V-C3Be-33EiFQf-i8Kij5qSm2kYtjttc"/>
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md text-primary mb-1">User Growth</h4>
+<p class="text-on-surface-variant text-label-md mb-4">Growth trajectory per region</p>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-highest"></div>
+</div>
+<span class="text-label-md font-bold text-secondary">+18% Monthly Spike</span>
+</div>
+</div>
+</div>
+</div>
+<!-- High Level System Control Table -->
+<div class="lg:col-span-12 glass-card overflow-hidden">
+<div class="p-8 border-b border-surface-container flex flex-col md:flex-row justify-between items-center gap-4">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Operational Health Clusters</h4>
+<p class="text-on-surface-variant text-label-md font-label-md">Real-time status of major refinery hubs</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse"></span> SYSTEM NOMINAL
+                            </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant text-label-md">
+<tr>
+<th class="px-8 py-4 font-bold">STATION HUB</th>
+<th class="px-8 py-4 font-bold">OPERATIONAL STATUS</th>
+<th class="px-8 py-4 font-bold">THROUGHPUT (24H)</th>
+<th class="px-8 py-4 font-bold">LOAD FACTOR</th>
+<th class="px-8 py-4 font-bold">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">factory</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">North-West Biopark</p>
+<p class="text-[12px] text-on-surface-variant">Seattle, WA</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-secondary-container/50 text-secondary text-[11px] font-bold rounded-full">ACTIVE</span>
+</td>
+<td class="px-8 py-5">
+<p class="font-body-md text-body-md text-primary">12,400 L</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[88%]"></div>
+</div>
+<span class="text-[12px] font-bold text-on-surface-variant">88%</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">factory</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">South-East Terminal</p>
+<p class="text-[12px] text-on-surface-variant">Atlanta, GA</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-secondary-container/50 text-secondary text-[11px] font-bold rounded-full">ACTIVE</span>
+</td>
+<td class="px-8 py-5">
+<p class="font-body-md text-body-md text-primary">8,100 L</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[62%]"></div>
+</div>
+<span class="text-[12px] font-bold text-on-surface-variant">62%</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">construction</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">Central Hub One</p>
+<p class="text-[12px] text-on-surface-variant">Chicago, IL</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[11px] font-bold rounded-full">MAINTENANCE</span>
+</td>
+<td class="px-8 py-5">
+<p class="font-body-md text-body-md text-on-surface-variant/50">0 L</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-on-surface-variant/20 w-[0%]"></div>
+</div>
+<span class="text-[12px] font-bold text-on-surface-variant">0%</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple animation for bars on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const height = bar.getAttribute('data-height');
+                setTimeout(() => {
+                    bar.style.height = height;
+                }, 100);
+            });
+        });
+
+        // Search highlight interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('bg-white', 'shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('bg-white', 'shadow-md');
+        });
+    </script>
+</body></html>
