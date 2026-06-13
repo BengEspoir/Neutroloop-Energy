@@ -1,6 +1,12 @@
-import { Controller } from '@nestjs/common';
+import { Controller, UseGuards } from '@nestjs/common';
+import { SupabaseAuthGuard } from '../../common/auth/supabase-auth.guard';
+import { ResourceController } from '../../common/http/resource.controller';
+import { RewardsService } from './rewards.service';
 
 @Controller('rewards')
-export class RewardsController {
-  // TODO: Add rewards endpoints when contracts are defined.
+@UseGuards(SupabaseAuthGuard)
+export class RewardsController extends ResourceController<RewardsService> {
+  constructor(rewardsService: RewardsService) {
+    super(rewardsService);
+  }
 }

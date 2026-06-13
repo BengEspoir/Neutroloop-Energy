@@ -4,14 +4,14 @@ NeutroLoop Energy is a circular clean-energy platform concept for transforming l
 
 ## Current Status
 
-This repository is scaffold-only. It contains workspace structure, placeholder files, shared configuration, styling tokens, and developer documentation. It does not contain business logic, authentication logic, API integrations, Supabase calls, payment logic, Mapbox logic, or finished UI pages.
+This repository now contains Phase 1 UI screens and the Phase 2 NestJS API foundation. The backend uses Supabase for authentication and database access, while payment processing and Mapbox workflows remain intentionally unimplemented.
 
 ## Architecture
 
 - Frontend: Next.js App Router in `apps/web`
 - Backend: NestJS API in `apps/api`
-- Database later: Supabase PostgreSQL
-- Auth later: Supabase Auth
+- Database: Supabase PostgreSQL
+- Auth: Supabase Auth
 - Storage later: Supabase Storage
 - Realtime later: Supabase Realtime or WebSockets
 - Maps later: Mapbox
@@ -33,6 +33,7 @@ supabase/   Future migrations and seed files
 ## Setup
 
 See `docs/development/package-installation-guide.md` for the full package installation guide for developers and AI coding agents.
+See `docs/development/backend-phase2-guide.md` for backend setup and `docs/development/free-hosting-guide.md` for free hosting steps.
 
 ```bash
 pnpm install

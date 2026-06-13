@@ -1,0 +1,8 @@
+[build]
+  command = "pnpm install --frozen-lockfile && pnpm --filter @neutroloop/web build"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+  NODE_VERSION = "22"
+  PNPM_VERSION = "9.15.0"

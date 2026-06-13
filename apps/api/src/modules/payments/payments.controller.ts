@@ -1,6 +1,12 @@
-import { Controller } from '@nestjs/common';
+import { Controller, UseGuards } from '@nestjs/common';
+import { SupabaseAuthGuard } from '../../common/auth/supabase-auth.guard';
+import { ResourceController } from '../../common/http/resource.controller';
+import { PaymentsService } from './payments.service';
 
 @Controller('payments')
-export class PaymentsController {
-  // TODO: Add payment endpoints when payment provider decisions are implemented.
+@UseGuards(SupabaseAuthGuard)
+export class PaymentsController extends ResourceController<PaymentsService> {
+  constructor(paymentsService: PaymentsService) {
+    super(paymentsService);
+  }
 }

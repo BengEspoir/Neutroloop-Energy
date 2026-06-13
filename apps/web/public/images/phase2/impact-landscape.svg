@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Circular energy impact landscape</title>
+  <desc id="desc">Green hills, clean energy tanks, and carbon reduction graphics.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#eaffee"/>
+      <stop offset="1" stop-color="#fffaf0"/>
+    </linearGradient>
+    <linearGradient id="eco" x1="0" x2="1">
+      <stop offset="0" stop-color="#0d3f2d"/>
+      <stop offset="1" stop-color="#28bf5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="920" cy="180" r="132" fill="#b6f24b" opacity=".65"/>
+  <path d="M0 570c126-114 271-145 435-92 125 41 239 28 343-38 164-103 304-93 422 32v428H0Z" fill="#d7f8d5"/>
+  <path d="M0 670c196-101 385-96 565 15 146 90 358 87 635-9v224H0Z" fill="url(#eco)"/>
+  <g fill="#fff" opacity=".94">
+    <rect x="196" y="426" width="168" height="214" rx="48"/>
+    <rect x="410" y="378" width="140" height="262" rx="42"/>
+    <rect x="590" y="458" width="180" height="182" rx="50"/>
+  </g>
+  <g fill="none" stroke="#0d3f2d" stroke-width="16" stroke-linecap="round">
+    <path d="M248 506h64M248 552h64"/>
+    <path d="M452 468h56M452 516h56"/>
+    <path d="M650 536h66"/>
+  </g>
+  <g transform="translate(786 450)">
+    <rect width="248" height="142" rx="42" fill="#ffffff" opacity=".92"/>
+    <path d="M62 90c46-70 92-70 138 0" fill="none" stroke="#13a452" stroke-width="18" stroke-linecap="round"/>
+    <path d="M62 90h138" stroke="#0d3f2d" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="62" cy="90" r="10" fill="#b6f24b"/>
+    <circle cx="200" cy="90" r="10" fill="#b6f24b"/>
+  </g>
+</svg>

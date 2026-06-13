@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Operations support center</title>
+  <desc id="desc">A support center interface for contacting NeutroLoop Energy.</desc>
+  <rect width="1200" height="760" fill="#ecfff0"/>
+  <rect x="160" y="128" width="880" height="504" rx="58" fill="#ffffff"/>
+  <rect x="220" y="196" width="334" height="320" rx="38" fill="#0d3f2d"/>
+  <path d="M620 228h288M620 306h220M620 384h288M620 462h180" stroke="#13a452" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="388" cy="356" r="86" fill="#b6f24b"/>
+  <path d="M348 356h80M388 316v80" stroke="#0d3f2d" stroke-width="20" stroke-linecap="round"/>
+</svg>

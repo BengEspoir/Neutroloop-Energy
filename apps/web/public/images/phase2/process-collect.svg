@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Waste collection route</title>
+  <desc id="desc">A clean collection truck serving neighborhood bins.</desc>
+  <rect width="900" height="700" fill="#eaffee"/>
+  <path d="M0 500c150-90 300-90 450 0s300 90 450 0v200H0Z" fill="#0d3f2d"/>
+  <rect x="190" y="300" width="360" height="160" rx="30" fill="#ffffff"/>
+  <rect x="550" y="350" width="150" height="110" rx="24" fill="#13a452"/>
+  <circle cx="292" cy="470" r="44" fill="#102f24"/>
+  <circle cx="624" cy="470" r="44" fill="#102f24"/>
+  <path d="M250 346h205" stroke="#13a452" stroke-width="18" stroke-linecap="round"/>
+  <path d="M660 220h86v240h-86Z" fill="#b6f24b"/>
+</svg>

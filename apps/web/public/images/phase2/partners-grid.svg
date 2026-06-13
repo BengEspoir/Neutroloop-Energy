@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Partner energy grid</title>
+  <desc id="desc">Businesses connected through a circular energy partner network.</desc>
+  <rect width="1200" height="760" fill="#f7fff4"/>
+  <g fill="#ffffff" stroke="#0d3f2d" stroke-width="10">
+    <rect x="140" y="160" width="220" height="152" rx="28"/>
+    <rect x="490" y="96" width="220" height="152" rx="28"/>
+    <rect x="840" y="182" width="220" height="152" rx="28"/>
+    <rect x="310" y="456" width="220" height="152" rx="28"/>
+    <rect x="676" y="430" width="220" height="152" rx="28"/>
+  </g>
+  <g stroke="#13a452" stroke-width="16" stroke-linecap="round" fill="none">
+    <path d="M360 236h130M710 172h130M950 334 790 430M600 248 420 456M530 532h146"/>
+  </g>
+  <g fill="#b6f24b">
+    <circle cx="360" cy="236" r="20"/>
+    <circle cx="710" cy="172" r="20"/>
+    <circle cx="950" cy="334" r="20"/>
+    <circle cx="420" cy="456" r="20"/>
+    <circle cx="676" cy="532" r="20"/>
+  </g>
+</svg>

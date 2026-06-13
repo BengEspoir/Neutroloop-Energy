@@ -8,7 +8,7 @@ export function HeroSection({ title, eyebrow }: HeroSectionProps) {
     <section className="container-page section-padding">
       {eyebrow ? <p className="status-badge">{eyebrow}</p> : null}
       <h1 className="text-gradient-eco">{title}</h1>
-      <p>TODO: Public UI Developer will implement the home page hero.</p>
+      <p>Waste collection, gas refining, and delivery in one circular energy loop.</p>
     </section>
   );
 }

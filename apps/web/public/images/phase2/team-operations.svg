@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Operations lead profile</title>
+  <desc id="desc">Abstract professional portrait for operations leadership.</desc>
+  <rect width="800" height="1000" fill="#eaffee"/>
+  <circle cx="400" cy="260" r="128" fill="#13a452"/>
+  <path d="M206 838c23-179 105-286 194-286s171 107 194 286Z" fill="#0d3f2d"/>
+  <path d="M270 598c68 64 192 64 260 0v240H270Z" fill="#1fb65b"/>
+  <circle cx="618" cy="188" r="84" fill="#b6f24b" opacity=".55"/>
+</svg>

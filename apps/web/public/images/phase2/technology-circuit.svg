@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Energy technology circuit</title>
+  <desc id="desc">Emerald circuit lines representing energy intelligence.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#1fb65b"/>
+      <stop offset=".45" stop-color="#0d3f2d"/>
+      <stop offset="1" stop-color="#051d15"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g stroke="#b6f24b" stroke-width="9" stroke-linecap="round" fill="none" filter="url(#glow)" opacity=".86">
+    <path d="M120 220h240v126h166v192h210v134h344"/>
+    <path d="M190 702h180V564h160V384h226V206h272"/>
+    <path d="M302 120v210M598 186v198M880 312v246"/>
+    <path d="M430 742v-98h164"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="120" cy="220" r="26"/>
+    <circle cx="526" cy="346" r="26"/>
+    <circle cx="736" cy="538" r="26"/>
+    <circle cx="1080" cy="672" r="26"/>
+    <circle cx="190" cy="702" r="26"/>
+    <circle cx="756" cy="384" r="26"/>
+    <circle cx="1028" cy="206" r="26"/>
+  </g>
+  <circle cx="600" cy="450" r="128" fill="#ffffff" opacity=".12"/>
+  <path d="M542 450h116M600 392v116" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+</svg>

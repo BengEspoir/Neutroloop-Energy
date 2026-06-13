@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">NeutroLoop services facility</title>
+  <desc id="desc">Panels, refining modules, and delivery routing for energy services.</desc>
+  <rect width="1200" height="760" fill="#effff0"/>
+  <circle cx="920" cy="156" r="112" fill="#b6f24b"/>
+  <path d="M0 560c160-84 330-84 510 0s398 86 690-22v222H0Z" fill="#0d3f2d"/>
+  <g transform="translate(160 248)">
+    <path d="m0 228 330-166 330 166Z" fill="#ffffff" opacity=".9"/>
+    <rect x="92" y="228" width="476" height="132" rx="24" fill="#ffffff"/>
+    <path d="M150 278h360M196 326h268" stroke="#13a452" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <path d="M830 430c82-62 158-64 228-4" fill="none" stroke="#8cff39" stroke-width="20" stroke-linecap="round"/>
+</svg>

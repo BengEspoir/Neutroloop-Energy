@@ -1,6 +1,12 @@
-import { Controller } from '@nestjs/common';
+import { Controller, UseGuards } from '@nestjs/common';
+import { SupabaseAuthGuard } from '../../common/auth/supabase-auth.guard';
+import { ResourceController } from '../../common/http/resource.controller';
+import { DriversService } from './drivers.service';
 
 @Controller('drivers')
-export class DriversController {
-  // TODO: Add driver endpoints when contracts are defined.
+@UseGuards(SupabaseAuthGuard)
+export class DriversController extends ResourceController<DriversService> {
+  constructor(driversService: DriversService) {
+    super(driversService);
+  }
 }

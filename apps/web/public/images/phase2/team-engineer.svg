@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Energy engineer profile</title>
+  <desc id="desc">Abstract professional portrait for clean energy engineering.</desc>
+  <rect width="800" height="1000" fill="#f7fff4"/>
+  <circle cx="400" cy="252" r="126" fill="#0d3f2d"/>
+  <path d="M188 848c30-190 112-302 212-302s182 112 212 302Z" fill="#14a452"/>
+  <path d="M274 620h252v228H274Z" fill="#ffffff" opacity=".86"/>
+  <path d="M294 705h212M326 760h148" stroke="#0d3f2d" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="604" cy="182" r="76" fill="#8cff39" opacity=".45"/>
+</svg>

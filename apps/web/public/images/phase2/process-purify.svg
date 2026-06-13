@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Gas purification</title>
+  <desc id="desc">Purification filter rings transforming raw biogas into refined gas.</desc>
+  <rect width="900" height="700" fill="#ecfff0"/>
+  <circle cx="450" cy="350" r="230" fill="#ffffff"/>
+  <circle cx="450" cy="350" r="164" fill="#d7f8d5"/>
+  <circle cx="450" cy="350" r="92" fill="#13a452"/>
+  <path d="M136 350h190M574 350h190" stroke="#0d3f2d" stroke-width="28" stroke-linecap="round"/>
+  <path d="M416 352h68M450 318v68" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+</svg>

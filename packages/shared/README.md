@@ -2,4 +2,4 @@
 
 Shared TypeScript types, constants, and utilities for the web and API workspaces.
 
-This package is scaffold-only. Keep business rules out until contracts are approved.
+Keep this package limited to stable cross-workspace types, constants, and small formatting helpers. Business rules belong in the app workspaces.

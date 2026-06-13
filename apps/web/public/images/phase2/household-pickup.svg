@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Household pickup</title>
+  <desc id="desc">A household waste pickup scene with a clean vehicle and energy-ready bins.</desc>
+  <rect width="1200" height="760" fill="#f7fff4"/>
+  <path d="M0 548c174-82 353-76 537 18 174 89 395 82 663-22v216H0Z" fill="#0d3f2d"/>
+  <path d="m156 438 154-124 154 124v130H156Z" fill="#ffffff"/>
+  <rect x="258" y="486" width="72" height="82" rx="10" fill="#13a452"/>
+  <rect x="624" y="402" width="276" height="116" rx="26" fill="#ffffff"/>
+  <rect x="900" y="438" width="128" height="80" rx="20" fill="#13a452"/>
+  <circle cx="694" cy="532" r="42" fill="#102f24"/>
+  <circle cx="962" cy="532" r="42" fill="#102f24"/>
+  <rect x="484" y="420" width="80" height="148" rx="16" fill="#b6f24b"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Refined gas cylinders</title>
+  <desc id="desc">Refined green gas cylinders ready for household and station delivery.</desc>
+  <rect width="1200" height="760" fill="#fffaf0"/>
+  <circle cx="924" cy="158" r="122" fill="#b6f24b" opacity=".6"/>
+  <path d="M0 578c204-96 383-91 538 15 154 105 375 103 662-8v175H0Z" fill="#0d3f2d"/>
+  <g transform="translate(260 118)">
+    <rect x="0" y="148" width="176" height="382" rx="70" fill="#ffffff"/>
+    <rect x="250" y="64" width="204" height="466" rx="82" fill="#13a452"/>
+    <rect x="532" y="164" width="170" height="366" rx="68" fill="#ffffff"/>
+    <path d="M48 254h80M302 196h100M574 276h86" stroke="#0d3f2d" stroke-width="18" stroke-linecap="round"/>
+    <path d="M328 64V22h48v42" stroke="#13a452" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>

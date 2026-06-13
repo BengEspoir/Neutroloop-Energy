@@ -1,6 +1,7 @@
 # Environment Setup
 
 Use `docs/development/package-installation-guide.md` for the full installation workflow.
+Use `docs/development/env-files-guide.md` for exact environment file copy commands and placeholder guidance.
 
 Create local environment files from the examples:
 

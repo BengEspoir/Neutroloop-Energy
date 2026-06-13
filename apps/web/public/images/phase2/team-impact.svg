@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Impact strategist profile</title>
+  <desc id="desc">Abstract professional portrait for sustainability strategy.</desc>
+  <rect width="800" height="1000" fill="#fffaf0"/>
+  <circle cx="400" cy="260" r="126" fill="#1fb65b"/>
+  <path d="M190 846c34-186 116-296 210-296s176 110 210 296Z" fill="#0d3f2d"/>
+  <path d="M260 666c50-48 93-72 140-72s90 24 140 72v180H260Z" fill="#b6f24b"/>
+  <path d="M250 172c78-78 222-78 300 0" fill="none" stroke="#0d3f2d" stroke-width="22" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Sustainable operations facility</title>
+  <desc id="desc">A modern circular energy campus in a green setting.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f5fff4"/>
+      <stop offset="1" stop-color="#b6f24b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e1ffe1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <path d="M0 626c132-60 260-76 384-48 142 32 267 11 374-62 156-106 303-117 442-33v417H0Z" fill="#0d3f2d"/>
+  <g transform="translate(170 250)">
+    <path d="M0 350 260 0l260 350Z" fill="#ffffff" opacity=".9"/>
+    <path d="M296 350 548 78l252 272Z" fill="#d7f8d5" opacity=".95"/>
+    <rect x="178" y="236" width="596" height="198" rx="34" fill="url(#glass)"/>
+    <path d="M238 308h132m58 0h132m58 0h100M238 366h480" stroke="#0d3f2d" stroke-width="18" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <circle cx="915" cy="214" r="82" fill="#13a452" opacity=".22"/>
+</svg>

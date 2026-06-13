@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Station network</title>
+  <desc id="desc">Fuel stations and delivery hubs connected across a city grid.</desc>
+  <rect width="1200" height="760" fill="#ecfff0"/>
+  <g stroke="#0d3f2d" stroke-width="5" opacity=".2">
+    <path d="M0 160h1200M0 320h1200M0 480h1200M240 0v760M480 0v760M720 0v760M960 0v760"/>
+  </g>
+  <path d="M190 560C350 244 608 194 1010 210" stroke="#13a452" stroke-width="22" stroke-linecap="round" fill="none"/>
+  <g fill="#ffffff" stroke="#0d3f2d" stroke-width="10">
+    <circle cx="190" cy="560" r="62"/>
+    <circle cx="516" cy="326" r="62"/>
+    <circle cx="1010" cy="210" r="62"/>
+  </g>
+  <g fill="#13a452">
+    <rect x="166" y="528" width="48" height="64" rx="10"/>
+    <rect x="492" y="294" width="48" height="64" rx="10"/>
+    <rect x="986" y="178" width="48" height="64" rx="10"/>
+  </g>
+</svg>
